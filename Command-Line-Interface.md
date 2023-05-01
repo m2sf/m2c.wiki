@@ -58,4 +58,3 @@ Capabilities               | OpenVMS        | all other OSes |
 ---------------------------|----------------|----------------|
 Lowline identifiers        | off, mutable   | off, mutable   |
 Dollar identifiers         | off, mutable   | off, immutable |
----------------------------|----------------|----------------|
