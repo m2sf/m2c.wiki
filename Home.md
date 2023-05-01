@@ -9,7 +9,8 @@ The objective of this project is to develop a highly portable, reliable, readabl
 
 The intended purpose for the M2C compiler is to provide a means:
 
-* to cross-compile, bootstrap and deploy a C hosted compiler for the BSK subset of Modula-2 R10.
+* to cross-compile, build and deploy a C hosted compiler for the BSK subset of Modula-2 R10.
+* to develop and bootstrap a self-hosting compiler for the full Modula-2 R10 specification.
 
 ### Language ###
 
