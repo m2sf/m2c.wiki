@@ -56,10 +56,12 @@ may have to be adapted.
 
 M2C has been integrated with Vim.
 
-### Collaboration ###
+### Contact ###
 
-If you would like to contribute to the project, please get in touch by email
+If you have questions or would like to contribute to the project, get in touch via
 
-trijezdci (gmail)
+* [Modula2 Telegram group](https://t.me/+hTKSWC2mWoM1OGVl) chat
+
+* [email](mailto:REMOVE+REVERSE.com.gmail@trijezdci) to the project maintainer
 
 +++
