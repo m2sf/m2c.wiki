@@ -32,7 +32,7 @@ To obtain the C representation of the fully qualified identifier, the derived mo
 
 With the exception of local variable identifiers, the C representation of all other local identifiers are qualified with a local suffix, derived from the base-36 representation of a hash value computed from the identifier of the surrounding function, procedure or local module.
 
-To obtain the C representation of the fully qualified identifier, the derived local suffix is appended to the C representation of the unqualified identifier while a lowline followed by digit zero `_0` is inserted between them.
+To obtain the C representation of the fully qualified identifier, the derived local suffix is appended to the C representation of the unqualified identifier while two lowlinea followed by digit zero `__0` are inserted between them.
 
 
 ### Constant Identifiers
@@ -43,7 +43,7 @@ To obtain the C representation of a Modula-2 constant identifier, the identifier
 
 * A non-local non-exported Modula-2 constant `FooBar` is mapped to `FOO_BAR`.
 * A Modula-2 constant `BazBam` exported by module `FooBar` is mapped to `FOO_BAR__BAZ_BAM`.
-* A local Modula-2 constant `BazBam` in procedure `FooBar` is mapped to `BAZ_BAM_0XXXXX` where `XXXXX` is the base-36 hash value of `FooBar`.
+* A local Modula-2 constant `BazBam` in procedure `FooBar` is mapped to `BAZ_BAM__0XXXXX` where `XXXXX` is the base-36 hash value of `FooBar`.
 
 
 ### Enumerated Value Identifiers
@@ -58,7 +58,7 @@ Given the enumeration type declaration `TYPE Color = ( Red, Green, Blue );`
 
 * If type `Color` is non-local and non-exported, `Red` is mapped to `COLOR_RED`.
 * If type `Color` is exported by module `Graphics`, `Red` is mapped to `GRAPHICS__COLOR_RED`.
-* If type `Color` is declared local in procedure `Draw`, `Red` is mapped to `COLOR_RED_0XXXXX` where `XXXXX` is the base-36 hash value of `Draw`.
+* If type `Color` is declared local in procedure `Draw`, `Red` is mapped to `COLOR_RED__0XXXXX` where `XXXXX` is the base-36 hash value of `Draw`.
 
 
 ### Type Identifiers
@@ -71,7 +71,7 @@ To obtain the C representation of a type identifier, the identifier is converted
 
 * A non-local non-exported Modula-2 type identifier `FooBar` is mapped to `foo_bar_t`.
 * A Modula-2 type identifier `BazBam` exported by module `FooBar` is mapped to `foo_bar__baz_bam_t`.
-* A local Modula-2 type identifier `BazBam` in procedure `FooBar` is mapped to `baz_bam_t_0XXXXX` where `XXXXX` is the base-36 hash value of `FooBar`.
+* A local Modula-2 type identifier `BazBam` in procedure `FooBar` is mapped to `baz_bam_t__0XXXXX` where `XXXXX` is the base-36 hash value of `FooBar`.
 
 
 ### Variable Identifiers
@@ -93,7 +93,7 @@ To obtain the C representation of a Modula-2 function identifier, the identifier
 
 * A non-local non-exported Modula-2 function identifier `fooBar` is mapped to `foo_bar`.
 * A Modula-2 function identifier `bazBam` exported by module `FooBar` is mapped to `foo_bar__baz_bam`.
-* A local Modula-2 function identifier `bazBam` in procedure `FooBar` is mapped to `baz_bam_0XXXXX` where `XXXXX` is the base-36 hash value of `FooBar`.
+* A local Modula-2 function identifier `bazBam` in procedure `FooBar` is mapped to `baz_bam__0XXXXX` where `XXXXX` is the base-36 hash value of `FooBar`.
 
 
 ### Procedure Identifiers
@@ -106,7 +106,7 @@ To obtain the C representation of a procedure identifier, the identifier is conv
 
 * A non-local non-exported Modula-2 procedure identifier `FooBar` is mapped to `do_foo_bar`.
 * A Modula-2 procedure identifier `BazBam` exported by module `FooBar` is mapped to `foo_bar__do_baz_bam`.
-* A local Modula-2 procedure identifier `BazBam` in procedure `FooBar` is mapped to `do_baz_bam_0XXXXX` where `XXXXX` is the base-36 hash value of `FooBar`.
+* A local Modula-2 procedure identifier `BazBam` in procedure `FooBar` is mapped to `do_baz_bam__0XXXXX` where `XXXXX` is the base-36 hash value of `FooBar`.
 
 
 ### Identifiers whose Mapping coincides with Reserved Words of C
