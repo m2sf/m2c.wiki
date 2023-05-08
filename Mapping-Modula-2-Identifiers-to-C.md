@@ -129,4 +129,4 @@ This mapping scheme was designed with the common Modula-2 naming convention in m
 
 ### Legend ###
 
-In the placeholder 'DXXXXX', representing a local suffix, 'D' represents a decimal digit, 'X' a base-36 digit.
+In the placeholder `DXXXXX`, representing a local suffix, `D` represents a decimal digit, `X` a base-36 digit.
