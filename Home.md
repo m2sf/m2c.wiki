@@ -16,7 +16,8 @@ The intended purpose for the M2C compiler is to provide a means:
 
 M2C shall support the bootstrap kernel subset of the revised Modula-2 language described in
 "Modula-2 Revision 2010" (Kowarsch and Sutcliffe, July 2020). For details, see the
-[M2R10 language description](https://github.com/m2sf/PDFs/blob/master/M2BSK%20Language%20Description.pdf).
+[M2R10 language description (PDF)](https://github.com/m2sf/PDFs/blob/master/M2BSK%20Language%20Description.pdf)
+or the [online version](https://github.com/m2sf/m2c/wiki/Language-Specification) at the project wiki.
 
 The earlier PIM and ISO dialects will **not** be supported.
 
