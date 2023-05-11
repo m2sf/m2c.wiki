@@ -18,8 +18,8 @@ M2C shall support the bootstrap kernel subset of the revised Modula-2 language d
 "Modula-2 Revision 2010" (Kowarsch and Sutcliffe, July 2020). For details, see the online
 [language specification](https://github.com/m2sf/m2c/wiki/Language-Specification) at the project wiki
 or download the [PDF version](https://github.com/m2sf/PDFs/blob/master/M2BSK%20Language%20Description.pdf).
-Please note that M2C will support only the foreign function interface to C. The CLR and JVM FFIs mentioned
-in the specification are specific to [M2Sharp](https://github.com/m2sf/m2sharp) and
+Please note that M2C will support only the foreign function interface to C. The CLR and JVM FFIs also
+described in the specification are specific to [M2Sharp](https://github.com/m2sf/m2sharp) and
 [M2J](https://github.com/m2sf/m2j) respectively, and will not be supported by M2C.
 
 The earlier PIM and ISO dialects will **not** be supported.
