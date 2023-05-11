@@ -60,6 +60,10 @@ may have to be adapted.
 
 M2C has been integrated with Vim.
 
+### Status ###
+
+This project is under active development (May 2023).
+
 ### Contact ###
 
 If you have questions or would like to contribute to the project, get in touch via
