@@ -1,3 +1,7 @@
+[m2c](https://github.com/m2sf/m2c/wiki/Command-Line-Interface#compiler) |
+[m2mkdep](https://github.com/m2sf/m2c/wiki/Command-Line-Interface#depemdency-tool) |
+[m2make](https://github.com/m2sf/m2c/wiki/Command-Line-Interface#make-tool)
+
 ## Compiler ##
 
 ### Command Format ###
@@ -107,3 +111,11 @@ Capabilities               | OpenVMS        | all other OSes |
 ---------------------------|----------------|----------------|
 Lowline identifiers        | off, mutable   | off, mutable   |
 Dollar identifiers         | off, mutable   | off, immutable |
+
+## Make Tool ##
+
+### Command Format ###
+    m2make information
+or
+
+    m2make [outputs] [capabilities] sourcefile [diagnostics]
