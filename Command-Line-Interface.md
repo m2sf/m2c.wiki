@@ -1,3 +1,5 @@
+## Compiler ##
+
 ### Command Format ###
     m2c information
 or
@@ -14,7 +16,6 @@ or
     --lexer-debug
     --parser-debug
     --print-settings
-    --errant-semicolons
 
 #### Defaults ####
 all diagnostics are off
@@ -37,6 +38,54 @@ all diagnostics are off
 
 #### Defaults ####
     --ast, --xlat, --obj, --preserve-comments
+
+### Capability Options ###
+
+#### Available on all targets ####
+    --lowline-identifiers, --no-lowline-identifiers
+
+#### Default ####
+    --no-lowline-identifiers
+
+#### Available on VMS only ####
+    --dollar-identifiers, --no-dollar-identifiers
+
+#### Default ####
+    --no-dollar-identifiers
+
+### Capabilities ###
+
+Capabilities               | OpenVMS        | all other OSes |
+---------------------------|----------------|----------------|
+Lowline identifiers        | off, mutable   | off, mutable   |
+Dollar identifiers         | off, mutable   | off, immutable |
+
+## Dependency Tool ##
+
+### Command Format ###
+    m2mkdep information
+or
+
+    m2mkdep [outputs] [capabilities] sourcefile [diagnostics]
+
+### Information Options ###
+    --help, -h
+    --version, -V
+    --license
+
+### Diagnostic Options ###
+    --verbose, -v
+    --lexer-debug
+    --parser-debug
+
+#### Defaults ####
+all diagnostics are off
+
+### Output Options ###
+    --graph, --no-graph
+
+#### Defaults ####
+    --no-graph
 
 ### Capability Options ###
 
