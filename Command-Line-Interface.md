@@ -1,5 +1,5 @@
 [m2c](https://github.com/m2sf/m2c/wiki/Command-Line-Interface#compiler) |
-[m2mkdep](https://github.com/m2sf/m2c/wiki/Command-Line-Interface#depemdency-tool) |
+[m2mkdep](https://github.com/m2sf/m2c/wiki/Command-Line-Interface#dependency-tool) |
 [m2make](https://github.com/m2sf/m2c/wiki/Command-Line-Interface#make-tool)
 
 ## Compiler ##
