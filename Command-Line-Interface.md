@@ -57,12 +57,6 @@ all diagnostics are off
 #### Default ####
     --no-dollar-identifiers
 
-### Capabilities ###
-
-Capabilities               | OpenVMS        | all other OSes |
----------------------------|----------------|----------------|
-Lowline identifiers        | off, mutable   | off, mutable   |
-Dollar identifiers         | off, mutable   | off, immutable |
 
 ## Dependency Tool ##
 
@@ -105,12 +99,6 @@ all diagnostics are off
 #### Default ####
     --no-dollar-identifiers
 
-### Capabilities ###
-
-Capabilities               | OpenVMS        | all other OSes |
----------------------------|----------------|----------------|
-Lowline identifiers        | off, mutable   | off, mutable   |
-Dollar identifiers         | off, mutable   | off, immutable |
 
 ## Make Tool ##
 
