@@ -32,7 +32,7 @@ only contain constant, variable and type definitions
 and thus lack an implementation counterpart.
 
 
-### Removal of POINTER from OPAQUE type constructor
+### Removal of POINTER from OPAQUE Type Constructor
 
 Use `OPAQUE` alone instead of `OPAQUE POINTER`.
 
@@ -41,7 +41,7 @@ TYPE Foo = OPAQUE; (* opaque pointer type *)
 ```
 
 
-### Restricted use of OCTETSEQ to formal type only.
+### Restricted Use of OCTETSEQ to Formal Type only.
 
 Legal:
 ```modula-2
@@ -54,7 +54,7 @@ RECORD field : OCTETSEQ; ... END;
 ```
 
 
-### Changed of Attributes in Binding Specifiers
+### Change of Attributes in Binding Specifiers
 
 Use of reserved words instead of single characters:
 
@@ -100,7 +100,7 @@ WRITE #("5;2", amount);
 and its use in the binding is thus intuitive.
 
 
-### Removal of syntax for universal set
+### Removal of Syntax for Universal Set
 
 use `{ TMIN(ValueType) .. TMAX(ValueType) }` instead of `{*}`
 
