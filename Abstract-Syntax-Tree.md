@@ -12,7 +12,11 @@
       '(' FILENAME Filename ')'
       ;
 
-    Filename := QuotedString ;
+    Filename := '"' Basename '.' FileSuffix '"' ;
+
+    Basename := Letter ( Letter | Digit )* ;
+
+    FileSuffix := ".def" | ".ifm" | ".mod" ;
 
 ### Module Key Node ###
 
@@ -33,7 +37,7 @@
       '(' INTERFACE moduleIdentNode impListNode rxpListNode declListNode ')'
       ;
 
-    moduleIdentNode := identNode ;
+    alias moduleIdentNode = identNode ;
 
 ### Implementation Module Node ###
 
