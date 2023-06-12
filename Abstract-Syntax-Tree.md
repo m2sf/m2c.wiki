@@ -95,11 +95,15 @@
       '(' CONSTDEF identNode ( typeIdentNode | emptyNode ) exprNode ')'
       ;
 
+    alias typeIdentNode = identNode ;
+
 ### Type Declaration Node ###
 
     typeDeclNode :=
-      '(' OPAQUE identNode ( intValNode | emptyNode ) ')'
+      '(' OPAQUE identNode ( allocSizeNode | emptyNode ) ')'
       ;
+
+    alias allocSizeNode = intValueNode ;
 
 ### Type Definition Node ###
 
@@ -145,7 +149,7 @@
       '(' INTVAL IntValue ')'
       ;
 
-    IntValue := Base16IntValue | Digit+ ;
+    IntValue := Base16IntValue | NonZeroDigit Digit* ;
 
 ### Empty Node ###
 
@@ -156,6 +160,8 @@
     constBindNode :=
       '(' BIND-CONST constIdentNode constBindSpecNode ')'
       ;
+
+    alias constIdentNode = identNode ;
 
 ### Constant Binding Specifier Node ###
 
@@ -170,6 +176,8 @@
     procBindNode :=
       '(' BIND-PROC procIdentNode procBindSpecNode ')'
       ;
+
+    alias procIdentNode identNode ;
 
 ### Procedure Binding Specifier Node ###
 
@@ -191,3 +199,4 @@
       '(' PSIG identNode paramListNode retTypeNode ')'
       ;
 
+    alias retTypeNode = typeIdentNode ;
