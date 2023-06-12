@@ -9,7 +9,7 @@
 ### Filename Node ###
 
     filenameNode :=
-      '(' FILENAME quotedString ')'
+      '(' FILENAME QuotedString ')'
       ;
 
 ### Module Key Node ###
