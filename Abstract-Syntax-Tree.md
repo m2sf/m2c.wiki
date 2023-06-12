@@ -9,14 +9,14 @@
 ### Filename Node ###
 
     filenameNode :=
-      '(' FILENAME Filename ')'
+      '(' FILENAME '"' Filename '"' ')'
       ;
 
-    Filename := '"' Basename '.' FileSuffix '"' ;
+    Filename := Basename '.' FileSuffix ;
 
     Basename := Letter ( Letter | Digit )* ;
 
-    FileSuffix := ".def" | ".ifm" | ".mod" ;
+    FileSuffix := 'def' | 'ifm' | 'mod' ;
 
 ### Module Key Node ###
 
@@ -54,13 +54,15 @@
 ### Import Node ###
 
     impListNode :=
-      '(' IMPORT QuotedString+ ')'
+      '(' IMPORT QuotedLibIdent+ ')'
       ;
+
+    QuotedLibIdent := '"' Letter ( Letter | Digit )* '"' ;
     
 ### Re-Export List Node ###
 
     rxpListNode :=
-      '(' RE-EXPORT QuotedString+ ')'
+      '(' RE-EXPORT QuotedLibIdent+ ')'
       ;
 
 ### Declaration List Node ###
@@ -136,6 +138,18 @@
       ;
 
     IdentLexeme := '"' Letter ( Letter | Digit )* '"' ;
+
+### Integer Value Node ###
+
+    intValNode :=
+      '(' INTVAL IntValue ')'
+      ;
+
+    IntValue := Base16IntValue | Digit+ ;
+
+### Empty Node ###
+
+    emptyNode := '( EMPTY ')' ;
 
 ### Constant Binding Node ###
 
