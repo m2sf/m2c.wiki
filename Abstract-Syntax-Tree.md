@@ -56,7 +56,8 @@
 ### Declaration List Node ###
 
     declListNode :=
-      (DECL-LIST defOrDeclNode1 ... defOrDeclNodeN)
+      '(' DECL-LIST defOrDeclNode+ ')'
+      ;
 
 ### Definition Or Declaration Node ###
 
