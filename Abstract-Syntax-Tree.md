@@ -3,106 +3,163 @@
 ### File Node ###
 
     fileNode :=
-      (FILE filenameNode moduleKeyNode moduleNode)
+      '(' FILE filenameNode moduleKeyNode moduleNode ')'
+      ;
 
 ### Filename Node ###
 
     filenameNode :=
-      (FNAME "filename.type")
+      '(' FILENAME quotedString ')'
+      ;
 
 ### Module Key Node ###
 
     moduleKeyNode :=
-      (KEY 0xNNNNNNNN)
+      '(' KEY Base16IntValue ')'
+      ;
 
 ### Module Nodes ###
 
     moduleNode :=
-      defModuleNode | impModuleNode | pgmModuleNode ;
+      ifcModuleNode | impModuleNode | pgmModuleNode ;
 
-### Definition Module Node ###
+### Interface Module Node ###
 
-    defModuleNode :=
-      (DEFMOD moduleIdentNode importNode defnListNode)
+    ifcModuleNode :=
+      '(' INTERFACE moduleIdentNode impListNode rxpListNode declListNode ')'
+      ;
 
 ### Implementation Module Node ###
 
     impModuleNode :=
-      (IMPMOD moduleIdentNode importNode declListNode blockNode)
+      '(' IMPLEMENTATION moduleIdentNode impListNode defListNode blockNode ')'
+      ;
 
 ### Program Module Node ###
 
     pgmModuleNode :=
-      (PGMMOD moduleIdentNode importNode declListNode blockNode)
+      '(' PROGRAM moduleIdentNode impListNode defListNode blockNode ')'
+      ;
 
 ### Import Node ###
 
-    importNode :=
-      (IMPORT impListNode rxpListNode)
-    
-### Import List Node ###
-
     impListNode :=
-      (IDENTLIST "libIdent1" ... "libIdentN")
-
+      '(' IMPORT QuotedString+ ')'
+      ;
+    
 ### Re-Export List Node ###
 
     rxpListNode :=
-      (IDENTLIST "libIdent1" ... "libIdentN")
+      '(' RE-EXPORT QuotedString+ ')'
+      ;
+
+### Declaration List Node ###
+
+    declListNode :=
+      (DECL-LIST defOrDeclNode1 ... defOrDeclNodeN)
+
+### Definition Or Declaration Node ###
+
+    defOrDeclNode :=
+      constDefListNode | typeDefListNode |
+      typeDeclListNode| varDeclListNode | procDeclListNode ;
 
 ### Definition List Node ###
 
-    defnListNode :=
-      constDefnListNode | typeDefnListNode | varDefnListNode | procDefnListNode ;
+    defListNode :=
+      '(' DEF-LIST defNode+ ')'
+      ;
 
-### Constant Definition List Node ###
+### Definition Node ###
 
-    constDefnListNode :=
-      (CONSTDEFLIST constDefnNode1 ... constDefnNodeN)
+    defNode :=
+      constDefNode | typeDefNode | varDefNode | procDefNode
+      ;
 
-### Type Definition List Node ###
+### Constant Definition ###
 
-    typeDefnListNode :=
-      (TYPEDEFLIST typeDefnNode1 ... typeDefnNodeN)
+    constDefNode :=
+      '(' CONSTDEF identNode ( typeIdentNode | emptyNode ) exprNode ')'
+      ;
 
-### Variable Definition List Node ###
+### Type Declaration ###
 
-    varDefnListNode :=
-      (VARDEFLIST varDefnNode1 ... varDefnNodeN)
+    typeDeclNode :=
+      '(' OPAQUE identNode ( intValNode | emptyNode ) ')'
+      ;
 
-### Procedure Definition List Node ###
+### Type Definition ###
 
-    procDefnListNode :=
-      (PROCDEFLIST procDefnNode1 ... procDefnNodeN)
+    typeDefNode :=
+      '(' TYPEDEF identNode typeNode ')'
+      ;
 
-### Constant Definition Node ###
+### Variable Declaration ###
 
-    constDefnNode :=
-      constBindNode | constDeclNode ;
+    varDeclNode :=
+      '(' VARDECL identNode typeNode ')'
+      ;
 
-### Constant Binding Node ###
+### Variable Definition ###
+
+    varDefNode :=
+      '(' VARDEF identNode typeNode ')'
+      ;
+
+### Procedure Declaration ###
+
+    procDeclNode :=
+      '(' PROCDECL procSigNode ')'
+      ;
+
+### Procedure Definition ###
+
+    procDefNode :=
+      '(' PROCDEF procSigNode blockNode ')'
+      ;
+
+### Constant Binding ###
 
     constBindNode :=
-      (CONSTBIND identNode exprNode)
+      '(' BIND-CONST identNode constBindSpecNode ')'
+      ;
 
-### Type Definition Node ###
+### Constant Binding Specifier ###
 
-    typeDefnNode :=
-      (TYPEDEF identNode typeNode)
+    constBindSpecNode :=
+      '(' IDENT ConstBindTarget ')'
+      ;
 
-### Procedure Definition Node ###
+### Constant Binding Target ###
 
-    procDefnNode :=
-      (PROCDEF procBindNode procSigNode)
+    ConstBindTarget := "COLLATION" | "TLIMIT" ;
 
-### Procedure Binding Node ###
+### Procedure Binding ###
 
     procBindNode :=
-      (BINDTO "NEW") | (BINDTO "NEW+") | (BINDTO "NEW#") | (BINDTO "RETAIN") | (BINDTO "RELEASE") |
-      (BINDTO "READ") | (BINDTO "READNEW") | (BINDTO "WRITE") | (BINDTO "WRITEF") | (BINDTO "Ident")
+      '(' BIND-PROC identNode procBindSpecNode ')'
+      ;
+
+### Procedure Binding Specifier ###
+
+    procBindSpecNode :=
+      '(' IDENT ProcBindTarget ')'
+      ;
+
+### Procedure Binding Target ###
+
+    ProcBindTarget :=
+      "NEW" | "NEWARG" | "NEWCAP" | "RETAIN" | "RELEASE" |
+      "READ" | "READNEW" | "WRITE" | "WRITEF" | "ALLOC" |
+      "APPEND" | "ATINSERT" | "ATREMOVE" | "ATSTORE" |
+      "ATVALUE" | "COUNT" | "DEALLOC" | "FIRST" | "LAST" |
+      "LENGTH" | "NEXT" | "PREV" | "REMOVE" | "STDIN" |
+      "STDOUT" | "STORE" | "VALUE"
+      ;
 
 ### Procedure Signature Node ###
 
     procSigNode :=
-      (PSIG identNode paramListNode retTypeNode)
+      '(' PSIG identNode paramListNode retTypeNode ')'
+      ;
 
