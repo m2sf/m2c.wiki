@@ -9,14 +9,18 @@
 ### Filename Node ###
 
     filenameNode :=
-      '(' FILENAME QuotedString ')'
+      '(' FILENAME Filename ')'
       ;
+
+    Filename := QuotedString ;
 
 ### Module Key Node ###
 
     moduleKeyNode :=
       '(' KEY Base16IntValue ')'
       ;
+
+    Base16IntValue := '0x' Base16Digit+ ;
 
 ### Module Nodes ###
 
@@ -28,6 +32,8 @@
     ifcModuleNode :=
       '(' INTERFACE moduleIdentNode impListNode rxpListNode declListNode ')'
       ;
+
+    moduleIdentNode := identNode ;
 
 ### Implementation Module Node ###
 
@@ -77,85 +83,88 @@
       constDefNode | typeDefNode | varDefNode | procDefNode
       ;
 
-### Constant Definition ###
+### Constant Definition Node ###
 
     constDefNode :=
       '(' CONSTDEF identNode ( typeIdentNode | emptyNode ) exprNode ')'
       ;
 
-### Type Declaration ###
+### Type Declaration Node ###
 
     typeDeclNode :=
       '(' OPAQUE identNode ( intValNode | emptyNode ) ')'
       ;
 
-### Type Definition ###
+### Type Definition Node ###
 
     typeDefNode :=
       '(' TYPEDEF identNode typeNode ')'
       ;
 
-### Variable Declaration ###
+### Variable Declaration Node ###
 
     varDeclNode :=
       '(' VARDECL identNode typeNode ')'
       ;
 
-### Variable Definition ###
+### Variable Definition Node ###
 
     varDefNode :=
       '(' VARDEF identNode typeNode ')'
       ;
 
-### Procedure Declaration ###
+### Procedure Declaration Node ###
 
     procDeclNode :=
       '(' PROCDECL procSigNode ')'
       ;
 
-### Procedure Definition ###
+### Procedure Definition Node ###
 
     procDefNode :=
       '(' PROCDEF procSigNode blockNode ')'
       ;
 
-### Constant Binding ###
+### Identifier Node ###
 
-    constBindNode :=
-      '(' BIND-CONST identNode constBindSpecNode ')'
+    identNode :=
+      '(' IDENT IdentLexeme ')'
       ;
 
-### Constant Binding Specifier ###
+    IdentLexeme := '"' Letter ( Letter | Digit )* '"' ;
+
+### Constant Binding Node ###
+
+    constBindNode :=
+      '(' BIND-CONST constIdentNode constBindSpecNode ')'
+      ;
+
+### Constant Binding Specifier Node ###
 
     constBindSpecNode :=
       '(' IDENT ConstBindTarget ')'
       ;
 
-### Constant Binding Target ###
-
     ConstBindTarget := "COLLATION" | "TLIMIT" ;
 
-### Procedure Binding ###
+### Procedure Binding Node ###
 
     procBindNode :=
-      '(' BIND-PROC identNode procBindSpecNode ')'
+      '(' BIND-PROC procIdentNode procBindSpecNode ')'
       ;
 
-### Procedure Binding Specifier ###
+### Procedure Binding Specifier Node ###
 
     procBindSpecNode :=
       '(' IDENT ProcBindTarget ')'
       ;
 
-### Procedure Binding Target ###
-
     ProcBindTarget :=
-      "NEW" | "NEWARG" | "NEWCAP" | "RETAIN" | "RELEASE" |
-      "READ" | "READNEW" | "WRITE" | "WRITEF" | "ALLOC" |
-      "APPEND" | "ATINSERT" | "ATREMOVE" | "ATSTORE" |
-      "ATVALUE" | "COUNT" | "DEALLOC" | "FIRST" | "LAST" |
-      "LENGTH" | "NEXT" | "PREV" | "REMOVE" | "STDIN" |
-      "STDOUT" | "STORE" | "VALUE"
+      "NEW" | "NEWARG" | "NEWCAP" | "RETAIN" | "RELEASE" | "READ" |
+      "READNEW" | "WRITE" | "WRITEF" | "ALLOC" | "APPEND" | "ATINSERT" |
+      "ATREMOVE" | "ATSTORE" | "ATVALUE" | "COUNT" | "DEALLOC" | "FIRST" |
+      "LAST" | "LENGTH" | "NEXT" | "PREV" | "REMOVE" | "STDIN" | "STDOUT" |
+      "STORE" | "VALUE"
       ;
 
 ### Procedure Signature Node ###
