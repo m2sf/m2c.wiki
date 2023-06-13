@@ -80,8 +80,8 @@
 #### Type Node ###
 
     typeNode :=
-      typeIdentNode | aliasTypeNode | subrTypeNode | enumTypeNode | setTypeNode |
-      arrayTypeNode | recTypeNode | opaqueTypeNode | pointerTypeNode | procTypeNode
+      derivedTypeNode | aliasTypeNode | subrTypeNode | enumTypeNode | setTypeNode |
+      arrayTypeNode | recTypeNode | pointerTypeNode | procTypeNode
       ;
 
 #### Variable Declaration Node ####
