@@ -79,6 +79,13 @@
       '(' TYPEDEF identNode typeNode ')'
       ;
 
+#### Type Node ###
+
+    typeNode :=
+      typeIdentNode | aliasTypeNode | subrTypeNode | enumTypeNode | setTypeNode |
+      arrayTypeNode | recTypeNode | opaqueTypeNode | pointerTypeNode | procTypeNode
+      ;
+
 #### Variable Declaration Node ####
 
     varDeclNode :=
