@@ -89,13 +89,19 @@
 #### Variable Declaration Node ####
 
     varDeclNode :=
-      '(' VARDECL identNode typeNode ')'
+      '(' VARDECL identNode ( typeIdentNode | anonTypeNode ) ')'
       ;
 
 #### Variable Definition Node ####
 
     varDefNode :=
-      '(' VARDEF identNode typeNode ')'
+      '(' VARDEF identNode ( typeIdentNode | anonTypeNode ) ')'
+      ;
+
+#### Anonymous Type Node ####
+
+    anonTypeNode :=
+      subrTypeNode | arrayTypeNode | procTypeNode
       ;
 
 #### Procedure Declaration Node ####
