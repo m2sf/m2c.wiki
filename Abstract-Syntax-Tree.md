@@ -211,9 +211,9 @@
 
 ### Subrange Type Node ###
 
-   subrangeTypeNode :=
-     '(' SUBR baseTypeNode rangeNode ')'
-     ;
+    subrangeTypeNode :=
+      '(' SUBR baseTypeNode rangeNode ')'
+      ;
 
 ### Range Node ###
 
