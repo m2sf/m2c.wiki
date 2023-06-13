@@ -68,10 +68,8 @@
 #### Type Declaration Node ####
 
     typeDeclNode :=
-      '(' OPAQUE identNode ( allocSizeNode | emptyNode ) ')'
+      '(' TYPEDECL identNode opaqueTypeNode ')'
       ;
-
-    alias allocSizeNode = intValueNode ;
 
 #### Type Definition Node ####
 
