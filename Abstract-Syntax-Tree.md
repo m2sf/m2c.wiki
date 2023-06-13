@@ -157,7 +157,7 @@
 #### Enumeration Type Node ####
 
     enumTypeNode :=
-      '(' ( baseTypeNode | emptyNode ) enumValueListNode ')'
+      '(' ENUM ( baseTypeNode | emptyNode ) enumValueListNode ')'
       ;
 
     alias enumValueListNode = identListNode ;
