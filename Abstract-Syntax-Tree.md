@@ -243,7 +243,7 @@
 #### COPY Statement Node ####
 
     copyStmtNode :=
-      '(' tgtDesigNode srcDesigNode ')'
+      '(' COPY tgtDesigNode srcDesigNode ')'
       ;
 
 #### Procedure Call Node ####
