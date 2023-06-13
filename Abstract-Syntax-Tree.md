@@ -421,12 +421,6 @@
 
     alias elemNode, setNode = exprNode ;
 
-#### Identity Expression Node ####
-
-    idtyNode :=
-      '(' IDTY leftNode rightNode ')'
-      ;
-
 #### Plus Expression Node ####
 
     plusNode :=
@@ -442,7 +436,7 @@
 #### Unary Minus Expression Node ####
 
     negNode :=
-      '(' '-' exprNode ')'
+      '(' NEG exprNode ')'
       ;
 
 #### Plus Expression Node ####
