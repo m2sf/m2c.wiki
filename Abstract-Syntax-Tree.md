@@ -360,6 +360,184 @@
       '(' NOP ')'
       ;
 
+#### Expression Nodes ####
+
+    exprNode :=
+      eqNode | neqNode | ltNode | lteqNode | gtNode | gteqNode | idtyNode | inNode |
+      plusNode | minusNode | neqNode | concatNode | setDiffNode | orNode | starNode |
+      slashNode | divNode | modNode | andNode | notNode | typeConvNode | subscrNode |
+      derefNode | selectNode | funcCall
+      ;
+
+#### Equality Expression Node ####
+
+    eqNode :=
+      '(' EQ leftNode rightNode ')'
+      ;
+
+    alias leftNode, rightNode = exprNode ;
+
+#### Inequality Expression Node ####
+
+    neqNode :=
+      '(' NEQ leftNode rightNode ')'
+      ;
+
+#### Less-Than Expression Node ####
+
+    ltNode :=
+      '(' LT leftNode rightNode ')'
+      ;
+
+#### Less-Than-Or-Equal Expression Node ####
+
+    lteqNode :=
+      '(' LTEQ leftNode rightNode ')'
+      ;
+
+#### Greater-Than Expression Node ####
+
+    gtNode :=
+      '(' GT leftNode rightNode ')'
+      ;
+
+#### Greater-Than-Or-Equal Expression Node ####
+
+    gteqNode :=
+      '(' GTEQ leftNode rightNode ')'
+      ;
+
+#### Identity Expression Node ####
+
+    idtyNode :=
+      '(' IDTY leftNode rightNode ')'
+      ;
+
+#### IN Expression Node ####
+
+    inNode :=
+      '(' IN elemNode setNode ')'
+      ;
+
+    alias elemNode, setNode = exprNode ;
+
+#### Identity Expression Node ####
+
+    idtyNode :=
+      '(' IDTY leftNode rightNode ')'
+      ;
+
+#### Plus Expression Node ####
+
+    plusNode :=
+      '(' '+' leftNode rightNode ')'
+      ;
+
+#### Minus Expression Node ####
+
+    minusNode :=
+      '(' '-' leftNode rightNode ')'
+      ;
+
+#### Unary Minus Expression Node ####
+
+    negNode :=
+      '(' '-' exprNode ')'
+      ;
+
+#### Plus Expression Node ####
+
+    plusNode :=
+      '(' '+' leftNode rightNode ')'
+      ;
+
+#### Concatenation Expression Node ####
+
+    concatNode :=
+      '(' CONCAT leftNode rightNode ')'
+      ;
+
+#### Set Difference Expression Node ####
+
+    setDiffNode :=
+      '(' SETDIFF leftNode rightNode ')'
+      ;
+
+#### OR Expression Node ####
+
+    orNode :=
+      '(' OR leftNode rightNode ')'
+      ;
+
+#### Asterisk Expression Node ####
+
+    starNode :=
+      '(' '*' leftNode rightNode ')'
+      ;
+
+#### Solidus Expression Node ####
+
+    slashNode :=
+      '(' '/' leftNode rightNode ')'
+      ;
+
+#### DIV Expression Node ####
+
+    divNode :=
+      '(' DIV leftNode rightNode ')'
+      ;
+
+#### MOD Expression Node ####
+
+    modNode :=
+      '(' MOD leftNode rightNode ')'
+      ;
+
+#### AND Expression Node ####
+
+    andNode :=
+      '(' AND leftNode rightNode ')'
+      ;
+
+#### NOT Expression Node ####
+
+    notNode :=
+      '(' NOT exprNode ')'
+      ;
+
+#### Type Conversion Expression Node ####
+
+    typeConvNode :=
+      '(' TYPECONV exprNode typeIdentNode ')'
+      ;
+
+#### Subscript Expression Node ####
+
+    subscrNode :=
+      '(' SUBSCR desigNode indexNode ')'
+      ;
+
+    alias indexNode = exprNode ;
+
+#### Dereference Expression Node ####
+
+    derefNode :=
+      '(' DEREF exprNode ')'
+      ;
+
+#### Field Selection Expression Node ####
+
+    selectNode :=
+      '(' SELECT desigNode desigNode ')'
+      ;
+
+#### Function Call Node ####
+
+    funcCallNode :=
+      '(' FCALL desigNode argsNode ')'
+      ;
+
+
 ### Terminal Nodes ###
 
 #### Filename Node ####
