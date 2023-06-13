@@ -200,3 +200,96 @@
       ;
 
     alias retTypeNode = typeIdentNode ;
+
+### Alias Type Node ###
+
+    aliasTypeNode :=
+      '(' ALIAS baseTypeNode ')'
+      ;
+
+    alias baseTypeNode = typeIdentNode ;
+
+### Subrange Type Node ###
+
+   subrangeTypeNode :=
+     '(' SUBR baseTypeNode rangeNode ')'
+     ;
+
+### Range Node ###
+
+    rangeNode :=
+      '(' RANGE lowerBound upperBound ')'
+      ;
+
+    alias lowerBound, upperBound = exprNode ;
+
+### Enumeration Type Node ###
+
+    enumTypeNode :=
+      '(' ( baseTypeNode | emptyNode ) enumValueListNode ')'
+      ;
+
+    alias enumValueListNode = identListNode ;
+
+### Identifier List Node ###
+
+    identListNode :=
+      '(' IDENT-LIST IdentLexeme+ ')'
+      ;
+
+### Set Type Node ###
+
+    setTypeNode :=
+      '(' SET baseTypeNode ')'
+      ;
+
+### Array Type Node ###
+
+    arrayTypeNode :=
+      '(' ARRAY baseTypeNode capacityNode ')'
+      ;
+
+    alias capacityNode = intValueNode ;
+
+### Record Type Node ###
+
+    recordTypeNode :=
+      '(' RECORD ( baseTypeNode | emptyNode ) fieldListSeqNode ')'
+      ;
+
+### Field List Sequence Node ###
+
+    fieldListSeqNode :=
+      '(' FIELD-LIST-SEQ fieldListNode+ ')'
+      ;
+
+    alias fieldListNode = varDefNode ;
+
+### Pointer Type Node ###
+
+    pointerTypeNode :=
+      '(' POINTER targetTypeNode ')'
+      ;
+
+    alias targetTypeNode = qualidentNode ;
+
+### Qualified Identifier Node ###
+
+    qualidentNode :=
+      '(' QUALIDENT IdentLexeme+ ')'
+      ;
+
+### Opaque Type Node ###
+
+    opaqueTypeNode :=
+      '(' OPAQUE ( allocSizeNode | emptyNode ) ')'
+      ;
+
+    alias allocSizeNode = exprNode ;
+
+### Procedure Type Node ###
+
+    procTypeNode :=
+      '(' PROC-TYPE formalTypeListNode retTypeNode ')'
+      ;
+
