@@ -84,6 +84,8 @@
       arrayTypeNode | recTypeNode | pointerTypeNode | procTypeNode
       ;
 
+    alias derivedTypeNode = typeIdentNode ;
+
 #### Variable Declaration Node ####
 
     varDeclNode :=
