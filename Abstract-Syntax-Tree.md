@@ -225,6 +225,141 @@
       '(' PROC-TYPE formalTypeListNode retTypeNode ')'
       ;
 
+#### Statement Sequence Node ####
+
+    stmtSeqNode :=
+      assignStmtNode | copyStmtNode | procCallNode | returnStmtNode | newStmtNode |
+      newArgStmtNode | newCapStmtNode | retainStmtNode | releaseStmtNode | ifStmtNode |
+      caseStmtNode | loopStmtNode | whileStmtNode | repeatStmtNode | forStmtNode |
+      readStmtNode | readNewStmtNode | writeStmtNode | writeFmtStmtNode | nopStmtNode
+      ;
+
+#### Assignment Statement Node ####
+
+    assignStmtNode :=
+      '(' ASSIGN tgtDesigNode exprNode ')'
+      ;
+
+#### COPY Statement Node ####
+
+    copyStmtNode :=
+      '(' tgtDesigNode srcDesigNode ')'
+      ;
+
+#### Procedure Call Node ####
+
+    procCallNode :=
+      '(' PCALL desigNode argsNode ')'
+      ;
+
+#### RETURN Statement Node ###
+
+    returnStmtNode :=
+      '(' RETURN exprNode ')'
+      ;
+
+#### NEW Statement Node ####
+
+    newStmtNode :=
+      '(' NEW desigNode ')'
+      ;
+
+#### NEW ARGLIST Statement Node ###
+
+    newArgStmtNode :=
+      '(' NEWARG desigNode srcDesigNode ')'
+      ;
+
+#### NEW CAPACITY Statement Node ####
+
+    newCapStmtNode :=
+      '(' NEWCAP desigNode capacityNode ')'
+      ;
+
+    alias capacityNode = exprNode ;
+
+#### RETAIN Statement Node ####
+
+    retainStmtNode :=
+      '(' RETAIN desigNode ')'
+      ;
+
+#### RELEASE Statement Node ####
+
+    releaseStmtNode :=
+      '(' RELEASE desigNode ')'
+      ;
+
+#### IF Statement Node ####
+
+    ifStmtNode :=
+      '(' IF exprNode stmtSeqNode elsifSeqNode elseStmtNode ')'
+      ;
+
+    alias elseStmtNode = stmtSeqNode ;
+
+#### CASE Statement Node ####
+
+    caseStmtNode :=
+      '(' SWITCH caseListNode+ ')'
+      ;
+
+#### LOOP Statement Node ####
+
+    loopStmtNode :=
+      '(' LOOP stmtSeqNode ')'
+      ;
+
+#### WHILE Statement Node ####
+
+    whileStmtNode :=
+      '(' WHILE exprNode stmtSeqNode ')'
+      ;
+
+#### REPEAT Statement Node ####
+
+    repeatStmtNode :=
+      '(' REPEAT stmtSeqNode exprNode ')'
+      ;
+
+#### FOR Statement Node ####
+
+    forStmtNode :=
+      '(' FOR loopVariantNode iterableNode stmtSeqNode ')'
+      ;
+
+#### READ Statement Node ####
+
+    readStmtNode :=
+      '(' READ chanNode desigNode ')'
+      ;
+
+#### READ NEW Statement Node ####
+
+    readNewStmtNode :=
+      '(' READNEW chanNode ptrDesigNode ')'
+      ;
+
+    alias ptrDesigNode = desigNode ;
+
+#### WRITE Statement Node ####
+
+    writeStmtNode :=
+      '(' WRITE chanNode desigNode ')'
+      ;
+
+#### WRITE # Statement Node ####
+
+    writeFmtStmtNode :=
+      '(' WRITEF chanNode fmtNode desigNode ')'
+      ;
+
+#### NOP Statement Node ####
+
+    nopStmtNode :=
+      '(' NOP ')'
+      ;
+
 ### Terminal Nodes ###
 
 #### Filename Node ####
