@@ -165,8 +165,10 @@
 #### Enumeration Type Node ####
 
     enumTypeNode :=
-      '(' ENUM ( baseTypeNode | emptyNode ) enumValueListNode ')'
+      '(' ENUM enumBaseTypeNode enumValueListNode ')'
       ;
+
+    enumBaseTypeNode := typeIdentNode | emptyNode ;
 
     alias enumValueListNode = identListNode ;
 
@@ -187,8 +189,10 @@
 #### Record Type Node ####
 
     recordTypeNode :=
-      '(' RECORD ( baseTypeNode | emptyNode ) fieldListSeqNode ')'
+      '(' RECORD recBaseTypeNode fieldListSeqNode ')'
       ;
+
+    recBaseTypeNode := typeIdentNode | emptyNode ;
 
 #### Field List Sequence Node ####
 
@@ -209,10 +213,10 @@
 #### Opaque Type Node ####
 
     opaqueTypeNode :=
-      '(' OPAQUE ( allocSizeNode | emptyNode ) ')'
+      '(' OPAQUE allocSizeNode ')'
       ;
 
-    alias allocSizeNode = exprNode ;
+    allocSizeNode = exprNode | emptyNode ;
 
 #### Procedure Type Node ####
 
@@ -247,7 +251,7 @@
       '(' PCALL desigNode argsNode ')'
       ;
 
-    argsNode := ( exprListNode | emptyNode ) ;
+    argsNode := exprListNode | emptyNode ;
 
 #### RETURN Statement Node ###
 
