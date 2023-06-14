@@ -135,16 +135,27 @@
 #### Procedure Signature Node ####
 
     procSigNode :=
-      '(' PSIG identNode paramListNode retTypeNode ')'
+      '(' PSIG identNode formalParamListNode retTypeNode ')'
       ;
 
     alias retTypeNode = typeIdentNode ;
 
+#### Formal Parameter List Nodes ####
+
+    formalParamListNode := formalParamsNode | formalParamsSeqNode ;
+
+
+#### Formal Parameters Sequence Node ####
+
+    formalParamsSeqNode :=
+      '(' FPSEQ formalParamsNode+ ')'
+      ;
+
 #### Parameters Node ####
 
-    paramsNode := byvalParamsNode | byrefParamsNode | constParamsNode ;
+    formalParamsNode := byvalParamsNode | byrefParamsNode | constParamsNode ;
 
-#### BYVAL Parameters Node ####
+#### BYVAL Formal Parameters Node ####
 
     byvalParamsNode :=
       '(' BYVAL paramIdentListNode formalTypeNode ')'
@@ -152,13 +163,13 @@
 
     paramIdentListNode := identNode | identListNode ;
 
-#### BYREF Parameters Node ####
+#### BYREF Formal Parameters Node ####
 
     byrefParamsNode :=
       '(' BYREF paramIdentListNode formalTypeNode ')'
       ;
 
-#### CONSTREF Parameters Node ####
+#### CONSTREF Formal Parameters Node ####
 
     constParamsNode :=
       '(' CONSTREF paramIdentListNode formalTypeNode ')'
