@@ -116,11 +116,6 @@
       '(' PROCDEF procSigNode blockNode ')'
       ;
 
-
-#### Empty Node ####
-
-    emptyNode := '( EMPTY ')' ;
-
 #### Constant Binding Node ####
 
     constBindNode :=
@@ -251,6 +246,8 @@
     procCallNode :=
       '(' PCALL desigNode argsNode ')'
       ;
+
+    argsNode := ( exprListNode | emptyNode ) ;
 
 #### RETURN Statement Node ###
 
@@ -563,6 +560,12 @@
 
     sliceDesigNode :=
       '(' SLICE desigNode rangeNode ')'
+      ;
+
+#### Empty Node ####
+
+    emptyNode :=
+      '( EMPTY ')'
       ;
 
 
