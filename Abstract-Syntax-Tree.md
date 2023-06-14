@@ -142,30 +142,45 @@
 
 #### Parameters Node ####
 
-    paramsNode := attrParamsNode | nonAttrParamsNode ;
+    paramsNode := byvalParamsNode | byrefParamsNode | constParamsNode ;
 
-#### Attributed Parameters Node ####
+#### BYVAL Parameters Node ####
 
-    attrParamsNode := constParamsNode | varParamsNode ;
+    byvalParamsNode :=
+      '(' BYVAL paramIdentListNode formalTypeNode ')'
+      ;
 
-#### CONST Parameters Node ####
+    paramIdentListNode := identNode | identListNode ;
+
+#### BYREF Parameters Node ####
+
+    byrefParamsNode :=
+      '(' BYREF paramIdentListNode formalTypeNode ')'
+      ;
+
+#### CONSTREF Parameters Node ####
 
     constParamsNode :=
-      '(' CONSTP identListNode formalTypeNode ')'
+      '(' CONSTREF paramIdentListNode formalTypeNode ')'
       ;
 
-#### VAR Parameters Node ####
+#### Open Array Parameters Node ####
 
-    varParamsNode :=
-      '(' VARP identListNode formalTypeNode ')'
+    oapParamsNode :=
+      '(' OAP paramsNode ')'
       ;
 
-#### Non-Attributed Parameters Node ####
+#### ARGLIST Parameters Node ####
 
-    nonAttrParamsNode :=
-      '(' PARAMS identListNode formalTypeNode ')'
+    arglistParamsNode :=
+      '(' ARGLIST paramsNode ')'
       ;
 
+#### CAST Parameters Node ####
+
+    castParamsNode :=
+      '(' CAST paramsNode ')'
+      ;
 
 #### Alias Type Node ####
 
