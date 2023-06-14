@@ -298,6 +298,18 @@
 
     alias elseStmtNode = stmtSeqNode ;
 
+#### ELSIF Sequence Node ####
+
+    elsifSeqNode :=
+      '(' ELSIFSEQ elsifNode+ ')'
+      ;
+
+#### ELSIF Branch Node ###
+
+    elsifNode :=
+      '(' ELSIF exprNode stmtSeqNode ')'
+      ;
+
 #### CASE Statement Node ####
 
     caseStmtNode :=
