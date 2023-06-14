@@ -617,3 +617,30 @@
 
     IntValue := Base16IntValue | NonZeroDigit Digit* ;
 
+#### Real Value Node ####
+
+    realValNode :=
+      '(' IREALVAL realValue ')'
+      ;
+
+    realValue := ( NonZeroDigit+ | '0' ) '.' Digit+ ( 'e' Digit+ )? ;
+
+#### Character Value Node ####
+
+    charValueNode :=
+      '(' CHRVAL chrValue ')'
+      ;
+
+    chrValue := '0u' ( Digit | 'A' .. 'F' )+ ;
+
+#### Quoted String Value Node ####
+
+    quotedValueNode :=
+      '(' QUOTEDVAL quotedValue ')'
+      ;
+
+    quotedValue := '"' ( PrintableChar | EscapeSeq )* '"' ;
+
+    PrintableChar := 0u20 .. 0u7F ;
+
+    EscapeSeq := '\' ('n' | 't' | '\') ;
