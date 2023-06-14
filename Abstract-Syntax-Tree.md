@@ -140,6 +140,33 @@
 
     alias retTypeNode = typeIdentNode ;
 
+#### Parameters Node ####
+
+    paramsNode := attrParamsNode | nonAttrParamsNode ;
+
+#### Attributed Parameters Node ####
+
+    attrParamsNode := constParamsNode | varParamsNode ;
+
+#### CONST Parameters Node ####
+
+    constParamsNode :=
+      '(' CONSTP identListNode formalTypeNode ')'
+      ;
+
+#### VAR Parameters Node ####
+
+    varParamsNode :=
+      '(' VARP identListNode formalTypeNode ')'
+      ;
+
+#### Non-Attributed Parameters Node ####
+
+    nonAttrParamsNode :=
+      '(' PARAMS identListNode formalTypeNode ')'
+      ;
+
+
 #### Alias Type Node ####
 
     aliasTypeNode :=
