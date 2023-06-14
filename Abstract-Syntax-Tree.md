@@ -531,6 +531,20 @@
       '(' FCALL desigNode argsNode ')'
       ;
 
+#### Insert Designator Node ####
+
+    insertDesigNode :=
+      '(' INSERT desigNode indexNode ')'
+      ;
+
+    alias indexNode = exprNode ;
+
+#### Slice Designator Node ####
+
+    sliceDesigNode :=
+      '(' SLICE desigNode rangeNode ')'
+      ;
+
 
 ### Terminal Nodes ###
 
