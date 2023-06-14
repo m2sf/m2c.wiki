@@ -328,11 +328,19 @@
       '(' FOR loopVariantNode iterableNode stmtSeqNode ')'
       ;
 
+#### EXIT Statement Node ####
+
+    exitStmtNode :=
+      '(' EXIT ')'
+      ;
+
 #### READ Statement Node ####
 
     readStmtNode :=
       '(' READ chanNode desigNode ')'
       ;
+
+    chanNode := identNode | qualidentNode ;
 
 #### READ NEW Statement Node ####
 
