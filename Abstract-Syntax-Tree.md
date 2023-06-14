@@ -164,23 +164,29 @@
       '(' CONSTREF paramIdentListNode formalTypeNode ')'
       ;
 
-#### Open Array Parameters Node ####
+#### Formal Type Nodes ####
 
-    oapParamsNode :=
-      '(' OAP paramsNode ')'
+    formalTypeNode := openArrayTypeNode | arglistTypeNode | castingTypeNode ;
+
+#### Open Array Formal Type ####
+
+    openArrayTypeNode :=
+      '(' OAP typeIdentNode ')'
       ;
 
-#### ARGLIST Parameters Node ####
+#### ARGLIST Formal Type Node ####
 
-    arglistParamsNode :=
-      '(' ARGLIST paramsNode ')'
+    arglistTypeNode :=
+      '(' ARGLIST typeIdentNode ')'
       ;
 
-#### CAST Parameters Node ####
+#### CAST Formal Type Node ####
 
-    castParamsNode :=
-      '(' CAST paramsNode ')'
+    castingTypeNode :=
+      '(' CAST castingType ')'
       ;
+
+    castingType := (IDENT "ADDRESS") | (IDENT "OCTETSEQ") ;
 
 #### Alias Type Node ####
 
