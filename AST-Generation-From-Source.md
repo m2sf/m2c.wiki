@@ -404,7 +404,7 @@ PROCEDURE default : Foobar;
 
 is encoded as
 
-    (PROCDECL (PSIG (IDENT "default") (EMPTY) (IDENT "Foobar"))
+    (PROCDECL (PSIG (IDENT "default") (EMPTY) (IDENT "Foobar")))
 
 #### API Call ####
 
@@ -415,5 +415,33 @@ ast_node = m2c_ast_new_node(AST_PROCDECL,
   psig_node, NULL);
 ```
 
+
+### PROCEDURE Definition ###
+
+A [**procedure definition node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#procedure-definition-node)
+encodes the procedure signature and body of a procedure definition within an implementation or program module.
+
+#### Encoding ####
+
+```modula-2
+PROCEDURE default : Foobar;
+BEGIN
+  RETURN defaultValue
+END default;
+```
+
+is encoded as
+
+    (PROCDECL (PSIG (IDENT "default") (EMPTY) (IDENT "Foobar"))
+      (STMTSEQ (RETURN (IDENT "defaultValue"))))
+
+#### API Call ####
+
+A procedure definition node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
+
+```c
+ast_node = m2c_ast_new_node(AST_PROCDEF,
+  psig_node, body_node, NULL);
+```
 
 
