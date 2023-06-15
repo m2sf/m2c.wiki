@@ -4,8 +4,8 @@
 
 #### Source File ####
 
-The filename of a source file, its module key (checksum) and contained source code
-(compilation unit) are encoded in a
+The **filename** of a source file, its checksum, called **module key** and its contained source code,
+called **compilation unit** are encoded in the **root node** of the AST, called a
 [File Node](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#file-node).
 
 An interface source file `Foobar.def` is encoded as
