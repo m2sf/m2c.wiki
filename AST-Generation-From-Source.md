@@ -141,8 +141,8 @@ ast_node = m2c_ast_new_terminal_list_node(AST_IMPORT, imp_list);
 ```
 
 where `imp_list` is a
-[FIFO API](https://github.com/m2sf/m2c/blob/main/src/lib/fifo/fifo.h) created object of type `fifo_t`.
-The list elements are interned strings of type `intstr_t`.
+[FIFO API](https://github.com/m2sf/m2c/blob/main/src/lib/fifo/fifo.h) created object of type `fifo_t`
+and the list elements are interned strings of type `intstr_t`.
 
 
 ### Re-Export List ###
@@ -170,8 +170,8 @@ ast_node = m2c_ast_new_terminal_list_node(AST_REEXPORT, rxp_list);
 ```
 
 where `rxp_list` is a
-[FIFO API](https://github.com/m2sf/m2c/blob/main/src/lib/fifo/fifo.h) created object of type `fifo_t`.
-The list elements are interned strings of type `intstr_t`.
+[FIFO API](https://github.com/m2sf/m2c/blob/main/src/lib/fifo/fifo.h) created object of type `fifo_t`
+and the list elements are interned strings of type `intstr_t`.
 
 
 ### Declaration List ###
@@ -203,7 +203,8 @@ ast_node = m2c_ast_new_list_node(AST_DECLLIST, decl_list);
 ```
 
 where `decl_list` is a
-[FIFO API](https://github.com/m2sf/m2c/blob/main/src/lib/fifo/fifo.h) created object of type `fifo_t`. 
+[FIFO API](https://github.com/m2sf/m2c/blob/main/src/lib/fifo/fifo.h) created object of type `fifo_t`
+and the list elements are AST nodes of type `m2c_astnode_t`.
 
 
 ### Definition List ###
@@ -240,6 +241,7 @@ ast_node = m2c_ast_new_list_node(AST_DEFLIST, def_list);
 ```
 
 where `def_list` is a
-[FIFO API](https://github.com/m2sf/m2c/blob/main/src/lib/fifo/fifo.h) created object of type `fifo_t`. 
+[FIFO API](https://github.com/m2sf/m2c/blob/main/src/lib/fifo/fifo.h) created object of type `fifo_t`
+and the list elements are AST nodes of type `m2c_astnode_t`.
 
 
