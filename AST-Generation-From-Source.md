@@ -279,5 +279,34 @@ A constant definition node is created using the [**AST API**](https://github.com
 ast_node = m2c_ast_new_node(AST_CONSTDEF,
   id_node, type_node, expr_node, NULL);
 ```
+where `type_node` may be an empty node.
 
+
+### TYPE Declaration ###
+
+A [**type declaration node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#type-declaration-node)
+encodes the identifier, and optionally the allocation size of a type declaration within an
+interface module.
+
+#### Encoding ####
+
+```modula-2
+TYPE FooPtr = OPAQUE;
+TYPE BarRec = OPAQUE [AllocSize];
+```
+
+is encoded as
+
+    (TYPEDECL (IDENT "FooPtr") (EMPTY))
+    (TYPEDECL (IDENT "BarRec") (IDENT "AllocSize"))
+
+#### API Call ####
+
+A type declaration node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
+
+```c
+ast_node = m2c_ast_new_node(AST_TYPEDECL,
+  id_node, expr_node, NULL);
+```
+where `expr_node` may be an empty node.
 
