@@ -1,12 +1,12 @@
-## Modula-2 Source to AST ##
+## Non-Terminals ##
 
-### Non-Terminals ###
-
-#### Source File ####
+### Source File ###
 
 The **filename** of a source file, its checksum, called **module key** and its contained source code,
 called **compilation unit** are encoded in the **root node** of the AST, called a
 [File Node](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#file-node).
+
+#### Encodings ####
 
 An interface source file `Foobar.def` is encoded as
 
@@ -20,11 +20,23 @@ A program source file `FooProg.mod` is encoded as
 
     (FILE (FILENAME "FooProg.mod") (Key 0xCAFED00D) (PROGRAM ...))
 
-#### Interface Module ####
+#### AST API Call ###
+
+A file node is created using the AST API call
+
+```c
+ast_node = m2c_ast_new_node(AST_FILE,
+  filename_node, key_node, module_node, NULL);
+```
+
+
+### Interface Module ###
 
 Module identifier, import list, re-export list, definitions and declarations of an interface
 module are encoded in an
 [Interface Module Node](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#interface-module-node).
+
+#### Encoding ####
 
     INTERFACE MODULE Foobar;
     ...
@@ -37,11 +49,23 @@ is encoded as
       (RE-EXPORT ...)
       (DECL-LIST ...))
 
-#### Implementation Module ####
+#### AST API Call ####
+
+An interface module node is created using the AST API call
+
+```c
+ast_node = m2c_ast_new_node(AST_INTERFACE,
+  id_node, imp_node, rxp_node, def_or_decl_node, NULL);
+```
+
+
+### Implementation Module ###
 
 Module identifier, import list, definitions and initialisation code of an implementation
 module are encoded in an
 [Implementation Module Node](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#implementation-module-node).
+
+#### Encoding ####
 
     IMPLEMENTATION MODULE Foobar;
     ...
@@ -54,11 +78,23 @@ is encoded as
       (DEF-LIST ...)
       (INIT ...))
 
-#### Program Module ####
+#### AST API Call ####
+
+An interface module node is created using the AST API call
+
+```c
+ast_node = m2c_ast_new_node(AST_IMPLEMENTATION,
+  id_node, imp_node, decl_node, init_node, NULL);
+```
+
+
+### Program Module ###
 
 Module identifier, import list, definitions and execution code of a program
 module are encoded in a
 [Program Module Node](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#program-module-node).
+
+#### Encoding ####
 
     MODULE FooProg;
     ...
@@ -70,3 +106,12 @@ is encoded as
       (IMPORT ...)
       (DEF-LIST ...)
       (EXEC ...))
+
+#### AST API Call ####
+
+An interface module node is created using the AST API call
+
+```c
+ast_node = m2c_ast_new_node(AST_IMPLEMENTATION,
+  id_node, imp_node, decl_node, exec_node, NULL);
+```
