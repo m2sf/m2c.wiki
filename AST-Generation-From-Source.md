@@ -168,3 +168,35 @@ ast_node = m2c_ast_new_terminal_list_node(AST_REEXPORT, rxp_list);
 
 where `rxp_list` is a
 [FIFO API](https://github.com/m2sf/m2c/blob/main/src/lib/fifo/fifo.h) created object of type `fifo_t`. 
+
+
+### Declaration List ###
+
+All definitions and declarations within an interface module are encoded together in a single
+[Declaration List Node](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#declaration-list-node).
+
+#### Encoding ####
+
+    CONST Foo = 42;
+    TYPE Bar = Baz;
+    PROCEDURE Bam;
+
+is encoded as
+
+    (DECL-LIST
+      (CONSTDEF (IDENT "Foo") (INTVAL 42))
+      (TYPEDEF (IDENT "Bar") (IDENT "Baz))
+      (PROC-DECL (PSIG (IDENT "Bam") (EMPTY) (EMPTY))))
+
+#### AST API Call ####
+
+A declaration list node is created using the [AST API](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
+
+```c
+ast_node = m2c_ast_new_terminal_list_node(AST_DECLLIST, decl_list);
+```
+
+where `decl_list` is a
+[FIFO API](https://github.com/m2sf/m2c/blob/main/src/lib/fifo/fifo.h) created object of type `fifo_t`. 
+
+
