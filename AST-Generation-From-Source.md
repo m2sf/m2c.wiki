@@ -141,3 +141,30 @@ ast_node = m2c_ast_new_terminal_list_node(AST_IMPORT, imp_list);
 
 where `imp_list` is a
 [FIFO API](https://github.com/m2sf/m2c/blob/main/src/lib/fifo/fifo.h) created object of type `fifo_t`. 
+
+
+### Re-Export List ###
+
+In addition to being encoded in an import list node, re-exported libraries are encoded together in a single
+[Re-Export List Node](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#re-export-list-node).
+
+#### Encoding ####
+
+    IMPORT Foo+, Bar;
+    IMPORT Baz+;
+
+is encoded as
+
+      (IMPORT "Foo" "Bar" "Baz")
+      (RE-EXPORT "Foo" "Baz")
+
+#### AST API Call ####
+
+A re-export list node is created using the [AST API](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
+
+```c
+ast_node = m2c_ast_new_terminal_list_node(AST_REEXPORT, rxp_list);
+```
+
+where `rxp_list` is a
+[FIFO API](https://github.com/m2sf/m2c/blob/main/src/lib/fifo/fifo.h) created object of type `fifo_t`. 
