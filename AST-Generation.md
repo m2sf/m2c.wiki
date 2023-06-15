@@ -84,7 +84,7 @@ An implementation module node is created using the AST API call
 
 ```c
 ast_node = m2c_ast_new_node(AST_IMPLEMENTATION,
-  id_node, imp_node, decl_node, init_node, NULL);
+  id_node, imp_node, def_node, init_node, NULL);
 ```
 
 
@@ -113,5 +113,5 @@ A program module node is created using the AST API call
 
 ```c
 ast_node = m2c_ast_new_node(AST_PROGRAM,
-  id_node, imp_node, decl_node, exec_node, NULL);
+  id_node, imp_node, def_node, exec_node, NULL);
 ```
