@@ -119,7 +119,6 @@ ast_node = m2c_ast_new_node(AST_PROGRAM,
 
 ### Import List ###
 
-All imports in a module are encoded together in a single
 An [**import list node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#import-list-node)
 encodes all imported library identifiers within an interface module in the order they appear in
 the Modula-2 source.
