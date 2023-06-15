@@ -115,3 +115,29 @@ A program module node is created using the [AST API](https://github.com/m2sf/m2c
 ast_node = m2c_ast_new_node(AST_PROGRAM,
   id_node, imp_node, def_node, exec_node, NULL);
 ```
+
+
+### Import List ###
+
+All imports in a module are encoded together in a single
+[Import List Node](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#import-list-node).
+
+#### Encoding ####
+
+    IMPORT Foo, Bar;
+    IMPORT Baz;
+
+is encoded as
+
+      (IMPORT "Foo" "Bar" "Baz")
+
+#### AST API Call ####
+
+An import list node is created using the [AST API](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
+
+```c
+ast_node = m2c_ast_new_terminal_list_node(AST_IMPORT, imp_list);
+```
+
+where `imp_list` is a
+[FIFO API](https://github.com/m2sf/m2c/blob/main/src/lib/fifo/fifo.h) created object of type `fifo_t`. 
