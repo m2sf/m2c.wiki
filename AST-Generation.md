@@ -14,11 +14,13 @@ is encoded as
 
     (FILE (FILENAME "Foobar.def") (Key 0xDEADBEEF) (INTERFACE ...))
 
+
     Foobar.mod
 
 is encoded as
 
     (FILE (FILENAME "Foobar.mod") (Key 0xCAFEBABE) (IMPLEMENTATION ...))
+
 
     FooProg.mod
 
