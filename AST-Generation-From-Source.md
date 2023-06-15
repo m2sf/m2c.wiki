@@ -172,8 +172,9 @@ where `rxp_list` is a
 
 ### Declaration List ###
 
-A [Declaration List Node](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#declaration-list-node)
-encodes all definitions and declarations within an interface module.
+A [declaration List Node](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#declaration-list-node)
+encodes all definitions and declarations within an interface module in the order they appear in the
+Modula-2 source.
 
 
 #### Encoding ####
