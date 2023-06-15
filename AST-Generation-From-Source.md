@@ -459,7 +459,7 @@ CONST [TLIMIT] Capacity = 1000;
 is encoded as
 
     (CONSTDEF (IDENT "Capacity") (INTVAL 1000))
-    (BIND-CONST (IDENT "Capacity") (IDENT "TLIMIT"))
+    (BIND-CONST (IDENT "Capacity") (IDENT "TypeIdent") (IDENT "TLIMIT"))
 
 #### API Call ####
 
@@ -467,8 +467,33 @@ A constant binding node is created using the [**AST API**](https://github.com/m2
 
 ```c
 ast_node = m2c_ast_new_node(AST_BINDCONST,
-  id_node, bind_spec_node, NULL);
+  id_node, type_node, bind_spec_node, NULL);
 ```
 
+
+### Procedure Binding ###
+
+A [**procedure binding node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#procedure-binding-node)
+encodes the binding of a procedure declaration within an interface module.
+
+#### Encoding ####
+
+```modula-2
+PROCEDURE [LENGTH] length ( str : String ) : LONGCARD ;
+```
+
+is encoded as
+
+    (PROCDECL (PSIG (IDENT "length") (BYVAL (IDENT "str") (IDENT "String")) (IDENT "LONGCARD")))
+    (BIND-PROC (IDENT "length") (IDENT "String") (IDENT "LENGTH"))
+
+#### API Call ####
+
+A procedure binding node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
+
+```c
+ast_node = m2c_ast_new_node(AST_BINDPROC,
+  id_node, type_node, bind_spec_node, NULL);
+```
 
 
