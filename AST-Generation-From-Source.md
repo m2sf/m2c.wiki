@@ -432,7 +432,8 @@ END default;
 
 is encoded as
 
-    (PROCDECL (PSIG (IDENT "default") (EMPTY) (IDENT "Foobar"))
+    (PROCDEF
+      (PSIG (IDENT "default") (EMPTY) (IDENT "Foobar"))
       (STMTSEQ (RETURN (IDENT "defaultValue"))))
 
 #### API Call ####
