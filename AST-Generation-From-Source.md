@@ -605,12 +605,13 @@ where `id_node` may be an identifier or identifier list node.
 
 ### Formal Types ###
 
-A [**formal type node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#parameters-node)
-encodes a formal type for or more formal parameters of a procedure signature.
+A [**formal type node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#formal-type-nodes)
+encodes a formal type for one or more formal parameters of a procedure signature.
 
-There are three kinds:
+There are four kinds:
 
-* OARR : open array formal type node
+* non-attributed formal type node
+* OPENARR : open array formal type node
 * ARGLIST : variadic formal type node
 * CAST : casting formal type node
 
