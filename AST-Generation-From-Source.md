@@ -107,9 +107,9 @@ is encoded as
       (DEF-LIST ...)
       (STMTSEQ ...))
 
-#### AST API Call ####
+#### API Call ####
 
-A program module node is created using the [AST API](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
+A program module node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
 
 ```c
 ast_node = m2c_ast_new_node(AST_PROGRAM,
@@ -125,23 +125,24 @@ the Modula-2 source.
 
 #### Encoding ####
 
-    IMPORT Foo, Bar;
-    IMPORT Baz;
-
+```modula-2
+IMPORT Foo, Bar;
+IMPORT Baz;
+```
 is encoded as
 
       (IMPORT "Foo" "Bar" "Baz")
 
-#### AST API Call ####
+#### API Call ####
 
-An import list node is created using the [AST API](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
+An import list node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
 
 ```c
 ast_node = m2c_ast_new_terminal_list_node(AST_IMPORT, imp_list);
 ```
 
 where `imp_list` is a
-[FIFO API](https://github.com/m2sf/m2c/blob/main/src/lib/fifo/fifo.h) created object of type `fifo_t`
+[**FIFO API**](https://github.com/m2sf/m2c/blob/main/src/lib/fifo/fifo.h) created object of type `fifo_t`
 and the list elements are interned strings of type `intstr_t`.
 
 
@@ -153,24 +154,26 @@ the Modula-2 source.
 
 #### Encoding ####
 
-    IMPORT Foo+, Bar;
-    IMPORT Baz+;
+```modula-2
+IMPORT Foo+, Bar;
+IMPORT Baz+;
+```
 
 is encoded as
 
       (IMPORT "Foo" "Bar" "Baz")
       (RE-EXPORT "Foo" "Baz")
 
-#### AST API Call ####
+#### API Call ####
 
-A re-export list node is created using the [AST API](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
+A re-export list node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
 
 ```c
 ast_node = m2c_ast_new_terminal_list_node(AST_REEXPORT, rxp_list);
 ```
 
 where `rxp_list` is a
-[FIFO API](https://github.com/m2sf/m2c/blob/main/src/lib/fifo/fifo.h) created object of type `fifo_t`
+[**FIFO API**](https://github.com/m2sf/m2c/blob/main/src/lib/fifo/fifo.h) created object of type `fifo_t`
 and the list elements are interned strings of type `intstr_t`.
 
 
@@ -183,9 +186,11 @@ Modula-2 source.
 
 #### Encoding ####
 
+```modula-2
     CONST Foo = 42;
     TYPE Bar = Baz;
     PROCEDURE Bam;
+```
 
 is encoded as
 
@@ -194,16 +199,16 @@ is encoded as
       (TYPEDEF (IDENT "Bar") (IDENT "Baz"))
       (PROCDECL (PSIG (IDENT "Bam") (EMPTY) (EMPTY))))
 
-#### AST API Call ####
+#### API Call ####
 
-A declaration list node is created using the [AST API](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
+A declaration list node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
 
 ```c
 ast_node = m2c_ast_new_list_node(AST_DECLLIST, decl_list);
 ```
 
 where `decl_list` is a
-[FIFO API](https://github.com/m2sf/m2c/blob/main/src/lib/fifo/fifo.h) created object of type `fifo_t`
+[**FIFO API**](https://github.com/m2sf/m2c/blob/main/src/lib/fifo/fifo.h) created object of type `fifo_t`
 and the list elements are AST nodes of type `m2c_astnode_t`.
 
 
@@ -216,6 +221,7 @@ Modula-2 source.
 
 #### Encoding ####
 
+```modula-2
     CONST Foo = 42;
     TYPE Bar = Baz;
     VAR ch : CHAR;
@@ -223,7 +229,7 @@ Modula-2 source.
     BEGIN
       NOP
     END Bam;
-
+```
 is encoded as
 
     (DEF-LIST
@@ -232,16 +238,16 @@ is encoded as
       (VARDEF (IDENT "ch") (IDENT "CHAR"))
       (PROCDEF (PSIG (IDENT "Bam") (EMPTY) (EMPTY) (STMTSEQ (NOP)))))
 
-#### AST API Call ####
+#### API Call ####
 
-A definition list node is created using the [AST API](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
+A definition list node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
 
 ```c
 ast_node = m2c_ast_new_list_node(AST_DEFLIST, def_list);
 ```
 
 where `def_list` is a
-[FIFO API](https://github.com/m2sf/m2c/blob/main/src/lib/fifo/fifo.h) created object of type `fifo_t`
+[**FIFO API**](https://github.com/m2sf/m2c/blob/main/src/lib/fifo/fifo.h) created object of type `fifo_t`
 and the list elements are AST nodes of type `m2c_astnode_t`.
 
 
