@@ -445,4 +445,30 @@ ast_node = m2c_ast_new_node(AST_PROCDEF,
   psig_node, body_node, NULL);
 ```
 
+### Constant Binding ###
+
+A [**constant binding node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#constant-binding-node)
+encodes the binding of a constant definition within an interface module.
+
+#### Encoding ####
+
+```modula-2
+CONST [TLIMIT] Capacity = 1000;
+```
+
+is encoded as
+
+    (CONSTDEF (IDENT "Capacity") (INTVAL 1000))
+    (BIND-CONST (IDENT "Capacity") (IDENT "TLIMIT"))
+
+#### API Call ####
+
+A constant binding node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
+
+```c
+ast_node = m2c_ast_new_node(AST_BINDCONST,
+  id_node, bind_spec_node, NULL);
+```
+
+
 
