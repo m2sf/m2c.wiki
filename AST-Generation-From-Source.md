@@ -187,9 +187,9 @@ Modula-2 source.
 #### Encoding ####
 
 ```modula-2
-    CONST Foo = 42;
-    TYPE Bar = Baz;
-    PROCEDURE Bam;
+CONST Foo = 42;
+TYPE Bar = Baz;
+PROCEDURE Bam;
 ```
 
 is encoded as
@@ -222,13 +222,13 @@ Modula-2 source.
 #### Encoding ####
 
 ```modula-2
-    CONST Foo = 42;
-    TYPE Bar = Baz;
-    VAR ch : CHAR;
-    PROCEDURE Bam;
-    BEGIN
-      NOP
-    END Bam;
+CONST Foo = 42;
+TYPE Bar = Baz;
+VAR ch : CHAR;
+PROCEDURE Bam;
+BEGIN
+  NOP
+END Bam;
 ```
 is encoded as
 
