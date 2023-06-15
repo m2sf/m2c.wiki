@@ -22,7 +22,7 @@ A program source file `FooProg.mod` is encoded as
 
 #### API Call ###
 
-A file node is created using the AST API call
+A file node is created using the [AST API](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
 
 ```c
 ast_node = m2c_ast_new_node(AST_FILE,
@@ -51,7 +51,7 @@ is encoded as
 
 #### API Call ####
 
-An interface module node is created using the AST API call
+An interface module node is created using the [AST API](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
 
 ```c
 ast_node = m2c_ast_new_node(AST_INTERFACE,
@@ -80,7 +80,7 @@ is encoded as
 
 #### API Call ####
 
-An implementation module node is created using the AST API call
+An implementation module node is created using the [AST API](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
 
 ```c
 ast_node = m2c_ast_new_node(AST_IMPLEMENTATION,
@@ -109,7 +109,7 @@ is encoded as
 
 #### AST API Call ####
 
-A program module node is created using the AST API call
+A program module node is created using the [AST API](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
 
 ```c
 ast_node = m2c_ast_new_node(AST_PROGRAM,
