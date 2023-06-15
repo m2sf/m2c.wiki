@@ -112,6 +112,6 @@ is encoded as
 An interface module node is created using the AST API call
 
 ```c
-ast_node = m2c_ast_new_node(AST_IMPLEMENTATION,
+ast_node = m2c_ast_new_node(AST_PROGRAM,
   id_node, imp_node, decl_node, exec_node, NULL);
 ```
