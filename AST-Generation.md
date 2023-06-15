@@ -20,7 +20,7 @@ A program source file `FooProg.mod` is encoded as
 
     (FILE (FILENAME "FooProg.mod") (Key 0xCAFED00D) (PROGRAM ...))
 
-#### AST API Call ###
+#### API Call ###
 
 A file node is created using the AST API call
 
@@ -49,7 +49,7 @@ is encoded as
       (RE-EXPORT ...)
       (DECL-LIST ...))
 
-#### AST API Call ####
+#### API Call ####
 
 An interface module node is created using the AST API call
 
@@ -78,9 +78,9 @@ is encoded as
       (DEF-LIST ...)
       (INIT ...))
 
-#### AST API Call ####
+#### API Call ####
 
-An interface module node is created using the AST API call
+An implementation module node is created using the AST API call
 
 ```c
 ast_node = m2c_ast_new_node(AST_IMPLEMENTATION,
@@ -109,7 +109,7 @@ is encoded as
 
 #### AST API Call ####
 
-An interface module node is created using the AST API call
+A program module node is created using the AST API call
 
 ```c
 ast_node = m2c_ast_new_node(AST_PROGRAM,
