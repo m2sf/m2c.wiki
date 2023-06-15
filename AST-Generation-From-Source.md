@@ -315,7 +315,8 @@ where `expr_node` may be an empty node.
 ### TYPE Definition ###
 
 A [**type definition node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#type-definition-node)
-encodes the identifier and type constructor of a type definition within an implementation or program module.
+encodes the identifier and type constructor of a type definition within an interface, implementation or
+program module.
 
 #### Encoding ####
 
@@ -335,4 +336,58 @@ A type definition node is created using the [**AST API**](https://github.com/m2s
 ast_node = m2c_ast_new_node(AST_TYPEDEF,
   id_node, type_node, NULL);
 ```
+
+
+### VAR Declaration ###
+
+A [**variable declaration node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#variable-declaration-node)
+encodes the identifier or identifier list, and type of a variable definition within an interface module.
+
+#### Encoding ####
+
+```modula-2
+VAR foo, bar : Foobar;
+```
+
+is encoded as
+
+    (VARDECL (IDENTLIST "foo" "bar") (IDENT "Foobar"))
+
+#### API Call ####
+
+A variable declaration node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
+
+```c
+ast_node = m2c_ast_new_node(AST_VARDECL,
+  ident_node, type_node, NULL);
+```
+where `ident_node` may be an identifier or identifier list node, and `type_node` an identifier or anonymous type constructor node.
+
+
+### VAR Definition ###
+
+A [**variable definition node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#variable-definition-node)
+encodes the identifier or identifier list, and type of a variable definition within an implementation or
+program module.
+
+#### Encoding ####
+
+```modula-2
+VAR foo, bar : Foobar;
+```
+
+is encoded as
+
+    (VARDEF (IDENTLIST "foo" "bar") (IDENT "Foobar"))
+
+#### API Call ####
+
+A variable definition node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
+
+```c
+ast_node = m2c_ast_new_node(AST_VARDEF,
+  ident_node, type_node, NULL);
+```
+where `ident_node` may be an identifier or identifier list node, and `type_node` an identifier or anonymous type constructor node.
+
 
