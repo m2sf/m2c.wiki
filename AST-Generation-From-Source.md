@@ -120,7 +120,9 @@ ast_node = m2c_ast_new_node(AST_PROGRAM,
 ### Import List ###
 
 All imports in a module are encoded together in a single
-[Import List Node](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#import-list-node).
+An [**import list node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#import-list-node)
+encodes all imported library identifiers within an interface module in the order they appear in
+the Modula-2 source.
 
 #### Encoding ####
 
@@ -140,13 +142,15 @@ ast_node = m2c_ast_new_terminal_list_node(AST_IMPORT, imp_list);
 ```
 
 where `imp_list` is a
-[FIFO API](https://github.com/m2sf/m2c/blob/main/src/lib/fifo/fifo.h) created object of type `fifo_t`. 
+[FIFO API](https://github.com/m2sf/m2c/blob/main/src/lib/fifo/fifo.h) created object of type `fifo_t`.
+The list elements are interned strings of type `intstr_t`.
 
 
 ### Re-Export List ###
 
-In addition to being encoded in an import list node, re-exported libraries are encoded together in a single
-[Re-Export List Node](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#re-export-list-node).
+A [**re-export list node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#re-export-list-node)
+encodes all re-exported library identifiers within an interface module in the order they appear within
+the Modula-2 source.
 
 #### Encoding ####
 
@@ -167,12 +171,13 @@ ast_node = m2c_ast_new_terminal_list_node(AST_REEXPORT, rxp_list);
 ```
 
 where `rxp_list` is a
-[FIFO API](https://github.com/m2sf/m2c/blob/main/src/lib/fifo/fifo.h) created object of type `fifo_t`. 
+[FIFO API](https://github.com/m2sf/m2c/blob/main/src/lib/fifo/fifo.h) created object of type `fifo_t`.
+The list elements are interned strings of type `intstr_t`.
 
 
 ### Declaration List ###
 
-A [declaration List Node](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#declaration-list-node)
+A [**declaration list node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#declaration-list-node)
 encodes all definitions and declarations within an interface module in the order they appear in the
 Modula-2 source.
 
@@ -204,7 +209,7 @@ where `decl_list` is a
 
 ### Definition List ###
 
-A [definition List Node](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#definition-list-node)
+A [**definition list node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#definition-list-node)
 encodes all definitions within an implementation or program module in the order they appear in the
 Modula-2 source.
 
