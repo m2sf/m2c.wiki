@@ -172,8 +172,9 @@ where `rxp_list` is a
 
 ### Declaration List ###
 
-All definitions and declarations within an interface module are encoded together in a single
-[Declaration List Node](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#declaration-list-node).
+A [Declaration List Node](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#declaration-list-node)
+encodes all definitions and declarations within an interface module.
+
 
 #### Encoding ####
 
@@ -186,7 +187,7 @@ is encoded as
     (DECL-LIST
       (CONSTDEF (IDENT "Foo") (INTVAL 42))
       (TYPEDEF (IDENT "Bar") (IDENT "Baz))
-      (PROC-DECL (PSIG (IDENT "Bam") (EMPTY) (EMPTY))))
+      (PROCDECL (PSIG (IDENT "Bam") (EMPTY) (EMPTY))))
 
 #### AST API Call ####
 
