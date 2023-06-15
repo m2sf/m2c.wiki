@@ -496,7 +496,7 @@ ast_node = m2c_ast_new_node(AST_BINDPROC,
   id_node, type_node, bind_spec_node, NULL);
 ```
 
-### Formal Parameters Sequence Node ###
+### Formal Parameters Sequence ###
 
 A [**formal parameters sequence node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#formal-parameters-sequence-node)
 encodes the formal parameters of a procedure signature.
@@ -513,19 +513,19 @@ where `node_list` is a
 and the list elements are AST nodes of type `m2c_astnode_t`.
 
 
-### Formal Parameter Nodes ###
+### Formal Parameters ###
 
 A [**formal parameters node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#parameters-node)
 encodes one or more formal parameters of a procedure signature.
 
 There are three kinds:
 
-* BYVAL formal parameters node
-* BYREF formal parameters node
-* CONSTREF formal parameters node
+* BYVAL : formal value parameters node
+* BYREF : formal var parameters node
+* CONSTREF : formal const parameters node
 
 
-### BYVAL Formal Parameters Node ###
+### Formal Value Parameters ###
 
 A [**BYVAL formal parameters node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#byval-formal-parameters-node)
 encodes one or more formal by-value parameters of a procedure signature.
@@ -551,7 +551,7 @@ ast_node = m2c_ast_new_node(AST_BYVAL,
 where `id_node` may be an identifier or identifier list node.
 
 
-### BYREF Formal Parameters Node ###
+### Formal VAR Parameters ###
 
 A [**BYREF formal parameters node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#byref-formal-parameters-node)
 encodes one or more formal by-reference parameters of a procedure signature.
@@ -577,7 +577,7 @@ ast_node = m2c_ast_new_node(AST_BYREF,
 where `id_node` may be an identifier or identifier list node.
 
 
-### CONSTREF Formal Parameters Node ###
+### Formal CONST Parameters ###
 
 A [**CONSTREF formal parameters node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#constref-formal-parameters-node)
 encodes one or more formal immutable by-reference parameters of a procedure signature.
