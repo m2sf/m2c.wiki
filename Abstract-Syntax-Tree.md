@@ -177,7 +177,9 @@
 
 #### Formal Type Nodes ####
 
-    formalTypeNode := openArrayTypeNode | arglistTypeNode | castingTypeNode ;
+    formalTypeNode :=
+      typeIdentNode | openArrayTypeNode | arglistTypeNode | castingTypeNode
+      ;
 
 #### Open Array Formal Type ####
 
