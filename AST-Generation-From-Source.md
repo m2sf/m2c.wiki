@@ -601,3 +601,16 @@ ast_node = m2c_ast_new_node(AST_CONSTREF,
   id_node, type_node, formal_type_node, NULL);
 ```
 where `id_node` may be an identifier or identifier list node.
+
+
+### Formal Types ###
+
+A [**formal type node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#parameters-node)
+encodes a formal type for or more formal parameters of a procedure signature.
+
+There are three kinds:
+
+* OARR : open array formal type node
+* ARGLIST : variadic formal type node
+* CAST : casting formal type node
+
