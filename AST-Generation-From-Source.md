@@ -391,3 +391,29 @@ ast_node = m2c_ast_new_node(AST_VARDEF,
 where `ident_node` may be an identifier or identifier list node, and `type_node` an identifier or anonymous type constructor node.
 
 
+### PROCEDURE Declaration ###
+
+A [**procedure declaration node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#procedure-declaration-node)
+encodes the procedure signature of a procedure declaration within an interface module.
+
+#### Encoding ####
+
+```modula-2
+PROCEDURE default : Foobar;
+```
+
+is encoded as
+
+    (PROCDECL (PSIG (IDENT "default") (EMPTY) (IDENT "Foobar"))
+
+#### API Call ####
+
+A procedure declaration node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
+
+```c
+ast_node = m2c_ast_new_node(AST_PROCDECL,
+  psig_node, NULL);
+```
+
+
+
