@@ -230,6 +230,7 @@ Modula-2 source.
 CONST Foo = 42;
 TYPE Bar = Baz;
 VAR ch : CHAR;
+
 PROCEDURE Bam;
 BEGIN
   NOP
@@ -309,4 +310,29 @@ ast_node = m2c_ast_new_node(AST_TYPEDECL,
   id_node, expr_node, NULL);
 ```
 where `expr_node` may be an empty node.
+
+
+### TYPE Definition ###
+
+A [**type definition node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#type-definition-node)
+encodes the identifier and type constructor of a type definition within an implementation or program module.
+
+#### Encoding ####
+
+```modula-2
+TYPE FooPtr = POINTER TO Foo;
+```
+
+is encoded as
+
+    (TYPEDEF (IDENT "FooPtr") (POINTER (IDENT "Foo"))
+
+#### API Call ####
+
+A type definition node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
+
+```c
+ast_node = m2c_ast_new_node(AST_TYPEDEF,
+  id_node, type_node, NULL);
+```
 
