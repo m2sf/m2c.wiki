@@ -76,7 +76,7 @@ is encoded as
     (IMPLEMENTATION (IDENT Foobar)
       (IMPORT ...)
       (DEF-LIST ...)
-      (INIT ...))
+      (STMTSEQ ...))
 
 #### API Call ####
 
@@ -105,7 +105,7 @@ is encoded as
     (PROGRAM (IDENT FooProg)
       (IMPORT ...)
       (DEF-LIST ...)
-      (EXEC ...))
+      (STMTSEQ ...))
 
 #### AST API Call ####
 
