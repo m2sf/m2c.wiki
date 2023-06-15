@@ -195,7 +195,7 @@ is encoded as
 A declaration list node is created using the [AST API](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
 
 ```c
-ast_node = m2c_ast_new_terminal_list_node(AST_DECLLIST, decl_list);
+ast_node = m2c_ast_new_list_node(AST_DECLLIST, decl_list);
 ```
 
 where `decl_list` is a
