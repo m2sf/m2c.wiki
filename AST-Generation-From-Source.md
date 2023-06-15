@@ -530,4 +530,30 @@ A BYVAL formal parameters node is created using the [**AST API**](https://github
 ast_node = m2c_ast_new_node(AST_BYVAL,
   id_node, type_node, formal_type_node, NULL);
 ```
+where `id_node` may be an identifier or identifier list node.
 
+
+### BYREF Formal Parameters Node ###
+
+A [**BYREF formal parameters node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#byref-formal-parameters-node)
+encodes one or more formal by-reference parameters of a procedure signature.
+
+#### Encoding ####
+
+```modula-2
+PROCEDURE Foo ( VAR bar, baz : Bam );
+```
+
+is encoded as
+
+    (PROCDECL (PSIG (IDENT "Foo") (BYREF (IDENTLIST "bar" "baz") (IDENT "Bam")) (EMPTY)))
+
+#### API Call ####
+
+A BYREF formal parameters node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
+
+```c
+ast_node = m2c_ast_new_node(AST_BYREF,
+  id_node, type_node, formal_type_node, NULL);
+```
+where `id_node` may be an identifier or identifier list node.
