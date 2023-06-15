@@ -24,7 +24,7 @@ module are encoded in an
     ...
     END Foobar.
 
-    -->
+is encoded as
 
     (INTERFACE (IDENT Foobar)
       (IMPORT ...)
@@ -41,7 +41,7 @@ module are encoded in an
     ...
     END Foobar.
 
-    -->
+is encoded as
 
     (IMPLEMENTATION (IDENT Foobar)
       (IMPORT ...)
@@ -58,7 +58,7 @@ module are encoded in a
     ...
     END FooProg.
 
-    -->
+is encoded as
 
     (PROGRAM (IDENT FooProg)
       (IMPORT ...)
