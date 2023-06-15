@@ -4,8 +4,9 @@
 
 #### Source File ####
 
-The filename of a source file, its module key (checksum) and contained source code are
-encoded in a [File Node](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#file-node).
+The filename of a source file, its module key (checksum) and contained source code
+(compilation unit) are encoded in a
+[File Node](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#file-node).
 
     Foobar.def -->
       (FILE (FILENAME "Foobar.def") (Key 0xDEADD00D) (INTERFACE ...))
