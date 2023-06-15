@@ -2,9 +2,9 @@
 
 ### Source File ###
 
-The **filename** of a source file, its checksum, called **module key** and its contained source code,
-called **compilation unit** are encoded in the **root node** of the AST, called a
-[File Node](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#file-node).
+A [**file node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#file-node)
+encodes the filename, checksum (module key) and source code (compilation unit)
+of a Modula-2 source file. It is the **root node** of the abstract syntax tree.
 
 #### Encodings ####
 
@@ -32,15 +32,17 @@ ast_node = m2c_ast_new_node(AST_FILE,
 
 ### Interface Module ###
 
-Module identifier, import list, re-export list, definitions and declarations of an interface
-module are encoded in an
-[Interface Module Node](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#interface-module-node).
+An [**interface module node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#interface-module-node)
+encodes the module identifier, import list, re-export list, definitions and declarations within an
+interface module.
 
 #### Encoding ####
 
-    INTERFACE MODULE Foobar;
-    ...
-    END Foobar.
+```modula-2
+INTERFACE MODULE Foobar;
+...
+END Foobar.
+```
 
 is encoded as
 
@@ -61,15 +63,17 @@ ast_node = m2c_ast_new_node(AST_INTERFACE,
 
 ### Implementation Module ###
 
-Module identifier, import list, definitions and initialisation code of an implementation
-module are encoded in an
-[Implementation Module Node](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#implementation-module-node).
+An [**implementation module node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#implementation-module-node)
+encodes the module identifier, import list, definitions and initialisation code of an implementation
+module.
 
 #### Encoding ####
 
-    IMPLEMENTATION MODULE Foobar;
-    ...
-    END Foobar.
+```modula-2
+IMPLEMENTATION MODULE Foobar;
+...
+END Foobar.
+```
 
 is encoded as
 
@@ -90,15 +94,16 @@ ast_node = m2c_ast_new_node(AST_IMPLEMENTATION,
 
 ### Program Module ###
 
-Module identifier, import list, definitions and execution code of a program
-module are encoded in a
-[Program Module Node](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#program-module-node).
+A [**program module node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#program-module-node)
+encodes the module identifier, import list, definitions and execution code of a program module.
 
 #### Encoding ####
 
-    MODULE FooProg;
-    ...
-    END FooProg.
+```modula-2
+MODULE FooProg;
+...
+END FooProg.
+```
 
 is encoded as
 
@@ -131,7 +136,7 @@ IMPORT Baz;
 ```
 is encoded as
 
-      (IMPORT "Foo" "Bar" "Baz")
+    (IMPORT "Foo" "Bar" "Baz")
 
 #### API Call ####
 
@@ -161,8 +166,8 @@ IMPORT Baz+;
 
 is encoded as
 
-      (IMPORT "Foo" "Bar" "Baz")
-      (RE-EXPORT "Foo" "Baz")
+    (IMPORT "Foo" "Bar" "Baz")
+    (RE-EXPORT "Foo" "Baz")
 
 #### API Call ####
 
