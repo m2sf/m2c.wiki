@@ -54,7 +54,7 @@ Module identifier, import list, definitions and execution code of a program
 module are encoded in a
 [Program Module Node](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#program-module-node).
 
-    PROGRAM MODULE FooProg;
+    MODULE FooProg;
     ...
     END FooProg.
 
