@@ -22,7 +22,7 @@ A program source file `FooProg.mod` is encoded as
 
 #### API Call ###
 
-A file node is created using the [AST API](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
+A file node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
 
 ```c
 ast_node = m2c_ast_new_node(AST_FILE,
@@ -53,7 +53,7 @@ is encoded as
 
 #### API Call ####
 
-An interface module node is created using the [AST API](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
+An interface module node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
 
 ```c
 ast_node = m2c_ast_new_node(AST_INTERFACE,
@@ -84,7 +84,7 @@ is encoded as
 
 #### API Call ####
 
-An implementation module node is created using the [AST API](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
+An implementation module node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
 
 ```c
 ast_node = m2c_ast_new_node(AST_IMPLEMENTATION,
@@ -254,5 +254,30 @@ ast_node = m2c_ast_new_list_node(AST_DEFLIST, def_list);
 where `def_list` is a
 [**FIFO API**](https://github.com/m2sf/m2c/blob/main/src/lib/fifo/fifo.h) created object of type `fifo_t`
 and the list elements are AST nodes of type `m2c_astnode_t`.
+
+
+### CONST Definition ###
+
+A [**constant definition node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#constant-definition-node)
+encodes the identifier, optionally a type, and the value expression of a constant definition.
+
+#### Encoding ####
+
+```modula-2
+CONST Foo = 42;
+```
+
+is encoded as
+
+    (CONSTDEF (IDENT "Foo") (EMPTY) (INTVAL 42))
+
+#### API Call ####
+
+A constant definition node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
+
+```c
+ast_node = m2c_ast_new_node(AST_CONSTDEF,
+  id_node, type_node, expr_node, NULL);
+```
 
 
