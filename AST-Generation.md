@@ -1,0 +1,65 @@
+## Modula-2 Source to AST ##
+
+### Non-Terminals ###
+
+#### Source File ####
+
+The filename of a source file, its module key (checksum) and contained source code are
+encoded in a [File Node](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#file-node).
+
+    Foobar.def -->
+      (FILE (FILENAME "Foobar.def") (Key 0xDEADD00D) (INTERFACE ...))
+
+    Foobar.mod -->
+      (FILE (FILENAME "Foobar.def") (Key 0xCAFEBABE) (IMPLEMENTATION ...))
+
+#### Interface Module ####
+
+Module identifier, import list, re-export list, definitions and declarations of an interface
+module are encoded in an
+[Interface Module Node](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#interface-module-node).
+
+    INTERFACE MODULE Foobar;
+    ...
+    END Foobar.
+
+    -->
+
+    (INTERFACE (IDENT Foobar)
+      (IMPORT ...)
+      (RE-EXPORT ...)
+      (DECL-LIST ...))
+
+#### Implementation Module ####
+
+Module identifier, import list, definitions and initialisation code of an implementation
+module are encoded in an
+[Implementation Module Node](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#implementation-module-node).
+
+    IMPLEMENTATION MODULE Foobar;
+    ...
+    END Foobar.
+
+    -->
+
+    (IMPLEMENTATION (IDENT Foobar)
+      (IMPORT ...)
+      (DEF-LIST ...)
+      (INIT ...))
+
+#### Program Module ####
+
+Module identifier, import list, definitions and execution code of a program
+module are encoded in a
+[Program Module Node](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#program-module-node).
+
+    PROGRAM MODULE FooProg;
+    ...
+    END FooProg.
+
+    -->
+
+    (PROGRAM (IDENT FooProg)
+      (IMPORT ...)
+      (DEF-LIST ...)
+      (EXEC ...))
