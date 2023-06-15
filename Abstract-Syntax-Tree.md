@@ -288,6 +288,12 @@
 #### Statement Sequence Node ####
 
     stmtSeqNode :=
+      '(' STMTSEQ statementNode+ ')'
+      ;
+
+#### Statement Nodes ####
+
+    statementNode :=
       assignStmtNode | copyStmtNode | procCallNode | returnStmtNode | newStmtNode |
       newArgStmtNode | newCapStmtNode | retainStmtNode | releaseStmtNode | ifStmtNode |
       caseStmtNode | loopStmtNode | whileStmtNode | repeatStmtNode | forStmtNode |
