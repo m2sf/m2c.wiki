@@ -496,11 +496,29 @@ ast_node = m2c_ast_new_node(AST_BINDPROC,
   id_node, type_node, bind_spec_node, NULL);
 ```
 
+### Formal Parameters Sequence Node ###
+
+A [**formal parameters sequence node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#formal-parameters-sequence-node)
+encodes the formal parameters of a procedure signature.
+
+#### API Call ####
+
+A formal parameters sequence node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
+
+```c
+ast_node = m2c_ast_new_list_node(AST_FPSEQ, node_list);
+```
+where `node_list` is a
+[**FIFO API**](https://github.com/m2sf/m2c/blob/main/src/lib/fifo/fifo.h) created object of type `fifo_t`
+and the list elements are AST nodes of type `m2c_astnode_t`.
+
 
 ### Formal Parameter Nodes ###
 
 A [**formal parameters node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#parameters-node)
-encodes the formal parameters of a procedure signature. There are three kinds:
+encodes one or more formal parameters of a procedure signature.
+
+There are three kinds:
 
 * BYVAL formal parameters node
 * BYREF formal parameters node
