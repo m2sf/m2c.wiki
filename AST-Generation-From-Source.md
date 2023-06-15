@@ -497,3 +497,37 @@ ast_node = m2c_ast_new_node(AST_BINDPROC,
 ```
 
 
+### Formal Parameter Nodes ###
+
+A [**formal parameters node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#parameters-node)
+encodes the formal parameters of a procedure signature. There are three kinds:
+
+* BYVAL formal parameters node
+* BYREF formal parameters node
+* CONSTREF formal parameters node
+
+
+### BYVAL Formal Parameters Node ###
+
+A [**BYVAL formal parameters node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#byval-formal-parameters-node)
+encodes one or more formal by-value parameters of a procedure signature.
+
+#### Encoding ####
+
+```modula-2
+PROCEDURE Foo ( bar, baz : Bam );
+```
+
+is encoded as
+
+    (PROCDECL (PSIG (IDENT "Foo") (BYVAL (IDENTLIST "bar" "baz") (IDENT "Bam")) (EMPTY)))
+
+#### API Call ####
+
+A BYVAL formal parameters node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
+
+```c
+ast_node = m2c_ast_new_node(AST_BYVAL,
+  id_node, type_node, formal_type_node, NULL);
+```
+
