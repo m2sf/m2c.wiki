@@ -8,25 +8,17 @@ The filename of a source file, its module key (checksum) and contained source co
 (compilation unit) are encoded in a
 [File Node](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#file-node).
 
-    Foobar.def
+An interface source file `Foobar.def` is encoded as
 
-is encoded as
+    (FILE (FILENAME "Foobar.def") (Key 0xDEADBEEF) (INTERFACE ...))`
 
-    (FILE (FILENAME "Foobar.def") (Key 0xDEADBEEF) (INTERFACE ...))
+An implementation source file `Foobar.mod` is encoded as
 
+    (FILE (FILENAME "Foobar.mod") (Key 0xCAFEBABE) (IMPLEMENTATION ...))`
 
-    Foobar.mod
+A program source file `FooProg.mod` is encoded as
 
-is encoded as
-
-    (FILE (FILENAME "Foobar.mod") (Key 0xCAFEBABE) (IMPLEMENTATION ...))
-
-
-    FooProg.mod
-
-is encoded as
-
-    (FILE (FILENAME "FooProg.mod") (Key 0xCAFED00D) (PROGRAM ...))
+    (FILE (FILENAME "FooProg.mod") (Key 0xCAFED00D) (PROGRAM ...))`
 
 #### Interface Module ####
 
