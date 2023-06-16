@@ -459,6 +459,7 @@ CONST [TLIMIT] Capacity = 1000;
 is encoded as
 
     (CONSTDEF (IDENT "Capacity") (INTVAL 1000))
+
     (BIND-CONST (IDENT "Capacity") (IDENT "TypeIdent") (IDENT "TLIMIT"))
 
 #### API Call ####
@@ -543,7 +544,11 @@ PROCEDURE Foo ( bar, baz : Bam );
 
 is encoded as
 
-    (PROCDECL (PSIG (IDENT "Foo") (BYVAL (IDENTLIST "bar" "baz") (IDENT "Bam")) (EMPTY)))
+    (PROCDECL
+      (PSIG
+        (IDENT "Foo")
+        (BYVAL (IDENTLIST "bar" "baz") (IDENT "Bam"))
+        (EMPTY)))
 
 #### API Call ####
 
@@ -569,7 +574,11 @@ PROCEDURE Foo ( VAR bar, baz : Bam );
 
 is encoded as
 
-    (PROCDECL (PSIG (IDENT "Foo") (BYREF (IDENTLIST "bar" "baz") (IDENT "Bam")) (EMPTY)))
+    (PROCDECL
+      (PSIG
+        (IDENT "Foo")
+        (BYREF (IDENTLIST "bar" "baz") (IDENT "Bam"))
+        (EMPTY)))
 
 #### API Call ####
 
