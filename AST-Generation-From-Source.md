@@ -590,7 +590,11 @@ PROCEDURE Foo ( CONST bar, baz : Bam );
 
 is encoded as
 
-    (PROCDECL (PSIG (IDENT "Foo") (CONSTREF (IDENTLIST "bar" "baz") (IDENT "Bam")) (EMPTY)))
+    (PROCDECL 
+      (PSIG
+        (IDENT "Foo")
+        (CONSTREF (IDENTLIST "bar" "baz") (IDENT "Bam"))
+        (EMPTY)))
 
 #### API Call ####
 
