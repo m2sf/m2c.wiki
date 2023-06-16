@@ -484,7 +484,12 @@ PROCEDURE [LENGTH] length ( str : String ) : LONGCARD ;
 
 is encoded as
 
-    (PROCDECL (PSIG (IDENT "length") (BYVAL (IDENT "str") (IDENT "String")) (IDENT "LONGCARD")))
+    (PROCDECL
+      (PSIG
+        (IDENT "length")
+        (BYVAL (IDENT "str") (IDENT "String"))
+        (IDENT "LONGCARD")))
+
     (BIND-PROC (IDENT "length") (IDENT "String") (IDENT "LENGTH"))
 
 #### API Call ####
