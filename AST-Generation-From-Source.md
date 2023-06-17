@@ -659,8 +659,70 @@ is encoded as
 An open array formal type node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
 
 ```c
-ast_node = m2c_ast_new_node(AST_ARRAYOF,
-  id_node, type_node, formal_type_node, NULL);
+ast_node = m2c_ast_new_node(AST_ARRAYOF, base_type_ident_node, NULL);
+```
+
+
+### Variadic Formal Type ###
+
+A [**variadic formal type node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#arglist-formal-type-node)
+encodes a variadic formal type for one or more formal parameters of a procedure signature.
+
+#### Encoding ####
+
+```modula-2
+PROCEDURE Foo ( bar, baz : ARGLIST OF Bam );
+```
+
+is encoded as
+
+    (PROCDECL
+      (PSIG
+        (IDENT "Foo")
+        (BYVAL (IDENTLIST "bar" "baz") (ARGLIST "Bam"))
+        (EMPTY)))
+
+#### API Call ####
+
+A variadic formal type node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
+
+```c
+ast_node = m2c_ast_new_node(AST_ARGLIST, base_type_ident_node, NULL);
+```
+
+
+### Casting Formal Type ###
+
+A [**casting formal type node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#casting-formal-type-node)
+encodes a casting formal type for one or more formal parameters of a procedure signature.
+
+#### Encoding ####
+
+```modula-2
+PROCEDURE Foo ( barPtr : CAST ADDRESS );
+PROCEDURE Baz ( bam : CAST OCTETSEQ );
+```
+
+is encoded as
+
+    (PROCDECL
+      (PSIG
+        (IDENT "Foo")
+        (BYVAL (IDENT "barPtr") (CAST "ADDRESS"))
+        (EMPTY)))
+
+    (PROCDECL
+      (PSIG
+        (IDENT "Baz")
+        (BYVAL (IDENT "bam") (CAST "OCTETSEQ"))
+        (EMPTY)))
+
+#### API Call ####
+
+A casting formal type node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
+
+```c
+ast_node = m2c_ast_new_node(AST_CAST, base_type_ident_node, NULL);
 ```
 
 
