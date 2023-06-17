@@ -46,10 +46,11 @@ END Foobar.
 
 is encoded as
 
-    (INTERFACE (IDENT Foobar)
+    (INTERFACE (IDENT "Foobar")
       (IMPORT ...)
       (RE-EXPORT ...)
       (DECL-LIST ...))
+
 
 #### API Call ####
 
@@ -629,7 +630,37 @@ encodes a formal type for one or more formal parameters of a procedure signature
 There are four kinds:
 
 * non-attributed formal type node
-* OPENARR : open array formal type node
+* ARRAYOF : open array formal type node
 * ARGLIST : variadic formal type node
 * CAST : casting formal type node
+
+
+### Open Array Formal Type ###
+
+An [**open array formal type node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#open-array-formal-type-node)
+encodes an open array formal type for one or more formal parameters of a procedure signature.
+
+#### Encoding ####
+
+```modula-2
+PROCEDURE Foo ( bar, baz : ARRAY OF Bam );
+```
+
+is encoded as
+
+    (PROCDECL
+      (PSIG
+        (IDENT "Foo")
+        (BYVAL (IDENTLIST "bar" "baz") (ARRAYOF "Bam"))
+        (EMPTY)))
+
+#### API Call ####
+
+An open array formal type node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
+
+```c
+ast_node = m2c_ast_new_node(AST_ARRAYOF,
+  id_node, type_node, formal_type_node, NULL);
+```
+
 
