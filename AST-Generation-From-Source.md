@@ -726,3 +726,28 @@ ast_node = m2c_ast_new_node(AST_CAST, base_type_ident_node, NULL);
 ```
 
 
+### ALIAS Type Constructor ###
+
+An [**alias type node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#alias-type-node)
+encodes the type constructor for an alias type.
+
+#### Encoding ####
+
+```modula-2
+TYPE Foo = ALIAS OF BAR;
+```
+
+is encoded as
+
+    (TYPEDEF (IDENT "Foo")
+      (ALIAS (IDENT "Bar"))
+
+#### API Call ####
+
+A type definition node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
+
+```c
+ast_node = m2c_ast_new_node(AST_ALIAS, base_type_node, NULL);
+```
+
+
