@@ -744,10 +744,36 @@ is encoded as
 
 #### API Call ####
 
-A type definition node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
+An alias type node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
 
 ```c
 ast_node = m2c_ast_new_node(AST_ALIAS, base_type_node, NULL);
+```
+
+
+### Subrange Type Constructor ###
+
+A [**subrange type node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#subrange-type-node)
+encodes the type constructor for a subrange type.
+
+#### Encoding ####
+
+```modula-2
+TYPE DecDigit = [0 .. 9] OF CARDINAL;
+```
+
+is encoded as
+
+    (TYPEDEF (IDENT "DecDigit")
+      (SUBR (IDENT "Bar") (RANGE (INTVAL 0) (INTVAL 9))))
+
+#### API Call ####
+
+A subrange type node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
+
+```c
+ast_node = m2c_ast_new_node(AST_SUBR,
+  base_type_node, range_node, NULL);
 ```
 
 
