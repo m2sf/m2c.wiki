@@ -1570,7 +1570,7 @@ TO DO
 
 ## LOOP Statement ##
 
-A [**loop statement node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#release-statement-node)
+A [**loop statement node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#loop-statement-node)
 encodes a loop statement.
 
 #### Encoding ####
@@ -1593,6 +1593,39 @@ A loop statement node is created using the [**AST API**](https://github.com/m2sf
 
 ```c
 ast_node = m2c_ast_new_node(AST_LOOP, stmt_seq_node, NULL);
+```
+
+
+## WHILE Statement ##
+
+A [**while statement node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#while-statement-node)
+encodes a while statement.
+
+#### Encoding ####
+
+```modula-2
+WHILE n < 100 DO
+  Foo(n);
+  n++
+END;
+```
+
+is encoded as
+
+```lisp
+(WHILE (LT (IDENT "n") (INTVAL 100))
+  (STMTSEQ
+    (PCALL (IDENT "Foo") (IDENT "n"))
+    (INCR (IDENT "n")))
+```
+
+#### API Call ####
+
+A while statement node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
+
+```c
+ast_node = m2c_ast_new_node(AST_WHILE,
+  expr_node, stmt_seq_node, NULL);
 ```
 
 
