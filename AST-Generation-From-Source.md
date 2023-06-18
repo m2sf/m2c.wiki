@@ -975,7 +975,7 @@ encodes the type constructor for a record type.
 ```modula-2
 TYPE Foo = RECORD
   bar : Bar;
-  baz, bam : Baz
+  baz : Baz
 END;
 ```
 
@@ -984,11 +984,44 @@ is encoded as
 ```lisp
 (TYPEDEF (IDENT "Foo")
   (RECORD
-    (EMPTY)                                               ; no base type
+    (EMPTY)                                     ; no base type
     (FIELD-LIST-SEQ
-      (VARDEF (IDENT "bar") (IDENT"Bar")                  ; field list definition
+      (VARDEF (IDENT "bar") (IDENT "Bar")       ; field list definition
+      (VARDEF (IDENT "baz") (IDENT "Baz")))))   ; field list definition
+```
+and
+
+```modula-2
+TYPE Root = RECORD (NIL)
+  foo : Foo;
+END;
+
+TYPE Extension = RECORD (Root)
+  bar : Bar;
+  baz, bam : Baz
+END;
+```
+
+is encoded as
+
+```lisp
+(TYPEDEF (IDENT "Root")
+  (RECORD
+    (IDENT "NIL")                                         ; root type indicator
+    (FIELD-LIST-SEQ
+      (VARDEF (IDENT "foo") (IDENT "Foo"))))              ; field list definition
+```
+and
+
+```lisp
+(TYPEDEF (IDENT "Extension")
+  (RECORD
+    (IDENT "Root")                                        ; base type identifier
+    (FIELD-LIST-SEQ
+      (VARDEF (IDENT "bar") (IDENT "Bar")                 ; field list definition
       (VARDEF (IDENTLIST "baz" "bam") (IDENT "Baz")))))   ; field list definition
 ```
+
 
 #### API Call ####
 
