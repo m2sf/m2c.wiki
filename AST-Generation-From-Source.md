@@ -1,6 +1,4 @@
-## Non-Terminals ##
-
-### Source File ###
+## Source File ##
 
 A [**file node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#file-node)
 encodes the filename, checksum (module key) and source code (compilation unit)
@@ -36,7 +34,7 @@ ast_node = m2c_ast_new_node(AST_FILE,
 ```
 
 
-### Interface Module ###
+## Interface Module ##
 
 An [**interface module node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#interface-module-node)
 encodes the module identifier, import list, re-export list, definitions and declarations within an
@@ -69,7 +67,7 @@ ast_node = m2c_ast_new_node(AST_INTERFACE,
 ```
 
 
-### Implementation Module ###
+## Implementation Module ##
 
 An [**implementation module node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#implementation-module-node)
 encodes the module identifier, import list, definitions and initialisation code of an implementation
@@ -102,7 +100,7 @@ ast_node = m2c_ast_new_node(AST_IMPLEMENTATION,
 ```
 
 
-### Program Module ###
+## Program Module ##
 
 A [**program module node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#program-module-node)
 encodes the module identifier, import list, definitions and execution code of a program module.
@@ -134,7 +132,7 @@ ast_node = m2c_ast_new_node(AST_PROGRAM,
 ```
 
 
-### Import List ###
+## Import List ##
 
 An [**import list node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#import-list-node)
 encodes all imported library identifiers within an interface module in the order they appear in
@@ -165,7 +163,7 @@ where `imp_list` is a
 and the list elements are interned strings of type `intstr_t`.
 
 
-### Re-Export List ###
+## Re-Export List ##
 
 A [**re-export list node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#re-export-list-node)
 encodes all re-exported library identifiers within an interface module in the order they appear within
@@ -202,7 +200,7 @@ where `rxp_list` is a
 and the list elements are interned strings of type `intstr_t`.
 
 
-### Declaration List ###
+## Declaration List ##
 
 A [**declaration list node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#declaration-list-node)
 encodes all definitions and declarations within an interface module in the order they appear in the
@@ -239,7 +237,7 @@ where `decl_list` is a
 and the list elements are AST nodes of type `m2c_astnode_t`.
 
 
-### Definition List ###
+## Definition List ##
 
 A [**definition list node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#definition-list-node)
 encodes all definitions within an implementation or program module in the order they appear in the
@@ -282,7 +280,7 @@ where `def_list` is a
 and the list elements are AST nodes of type `m2c_astnode_t`.
 
 
-### CONST Definition ###
+## CONST Definition ##
 
 A [**constant definition node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#constant-definition-node)
 encodes the identifier, optionally a type, and the value expression of a constant definition.
@@ -310,7 +308,7 @@ ast_node = m2c_ast_new_node(AST_CONSTDEF,
 where `type_node` may be an empty node.
 
 
-### TYPE Declaration ###
+## TYPE Declaration ##
 
 A [**type declaration node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#type-declaration-node)
 encodes the identifier, and optionally the allocation size of a type declaration within an
@@ -341,7 +339,7 @@ ast_node = m2c_ast_new_node(AST_TYPEDECL,
 where `expr_node` may be an empty node.
 
 
-### TYPE Definition ###
+## TYPE Definition ##
 
 A [**type definition node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#type-definition-node)
 encodes the identifier and type constructor of a type definition within an interface, implementation or
@@ -369,7 +367,7 @@ ast_node = m2c_ast_new_node(AST_TYPEDEF,
 ```
 
 
-### VAR Declaration ###
+## VAR Declaration ##
 
 A [**variable declaration node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#variable-declaration-node)
 encodes the identifier or identifier list, and type of a variable definition within an interface module.
@@ -397,7 +395,7 @@ ast_node = m2c_ast_new_node(AST_VARDECL,
 where `ident_node` may be an identifier or identifier list node, and `type_node` an identifier or anonymous type constructor node.
 
 
-### VAR Definition ###
+## VAR Definition ##
 
 A [**variable definition node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#variable-definition-node)
 encodes the identifier or identifier list, and type of a variable definition within an implementation or
@@ -426,7 +424,7 @@ ast_node = m2c_ast_new_node(AST_VARDEF,
 where `ident_node` may be an identifier or identifier list node, and `type_node` an identifier or anonymous type constructor node.
 
 
-### PROCEDURE Declaration ###
+## PROCEDURE Declaration ##
 
 A [**procedure declaration node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#procedure-declaration-node)
 encodes the procedure signature of a procedure declaration within an interface module.
@@ -457,7 +455,7 @@ ast_node = m2c_ast_new_node(AST_PROCDECL,
 ```
 
 
-### PROCEDURE Definition ###
+## PROCEDURE Definition ##
 
 A [**procedure definition node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#procedure-definition-node)
 encodes the procedure signature and body of a procedure definition within an implementation or program module.
@@ -492,7 +490,7 @@ ast_node = m2c_ast_new_node(AST_PROCDEF,
   psig_node, body_node, NULL);
 ```
 
-### Constant Binding ###
+## Constant Binding ##
 
 A [**constant binding node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#constant-binding-node)
 encodes the binding of a constant definition within an interface module.
@@ -524,7 +522,7 @@ ast_node = m2c_ast_new_node(AST_BINDCONST,
 ```
 
 
-### Procedure Binding ###
+## Procedure Binding ##
 
 A [**procedure binding node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#procedure-binding-node)
 encodes the binding of a procedure declaration within an interface module.
@@ -558,7 +556,7 @@ ast_node = m2c_ast_new_node(AST_BINDPROC,
   id_node, type_node, bind_spec_node, NULL);
 ```
 
-### Formal Parameters Sequence ###
+## Formal Parameters Sequence ##
 
 A [**formal parameters sequence node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#formal-parameters-sequence-node)
 encodes the formal parameters of a procedure signature.
@@ -575,7 +573,7 @@ where `node_list` is a
 and the list elements are AST nodes of type `m2c_astnode_t`.
 
 
-### Formal Parameters ###
+## Formal Parameters ##
 
 A [**formal parameters node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#parameters-node)
 encodes one or more formal parameters of a procedure signature.
@@ -587,7 +585,7 @@ There are three kinds:
 * CONSTREF : formal const parameters node
 
 
-### Formal Value Parameters ###
+## Formal Value Parameters ##
 
 A [**BYVAL formal parameters node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#byval-formal-parameters-node)
 encodes one or more formal by-value parameters of a procedure signature.
@@ -621,7 +619,7 @@ ast_node = m2c_ast_new_node(AST_BYVAL,
 where `id_node` may be an identifier or identifier list node.
 
 
-### Formal VAR Parameters ###
+## Formal VAR Parameters ##
 
 A [**BYREF formal parameters node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#byref-formal-parameters-node)
 encodes one or more formal by-reference parameters of a procedure signature.
@@ -655,7 +653,7 @@ ast_node = m2c_ast_new_node(AST_BYREF,
 where `id_node` may be an identifier or identifier list node.
 
 
-### Formal CONST Parameters ###
+## Formal CONST Parameters ##
 
 A [**CONSTREF formal parameters node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#constref-formal-parameters-node)
 encodes one or more formal immutable by-reference parameters of a procedure signature.
@@ -688,7 +686,7 @@ ast_node = m2c_ast_new_node(AST_CONSTREF,
 where `id_node` may be an identifier or identifier list node.
 
 
-### Formal Types ###
+## Formal Types ##
 
 A [**formal type node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#formal-type-nodes)
 encodes a formal type for one or more formal parameters of a procedure signature.
@@ -701,7 +699,7 @@ There are four kinds:
 * CAST : casting formal type node
 
 
-### Open Array Formal Type ###
+## Open Array Formal Type ##
 
 An [**open array formal type node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#open-array-formal-type-node)
 encodes an open array formal type for one or more formal parameters of a procedure signature.
@@ -733,7 +731,7 @@ ast_node = m2c_ast_new_node(AST_ARRAYOF, base_type_ident_node, NULL);
 ```
 
 
-### Variadic Formal Type ###
+## Variadic Formal Type ##
 
 A [**variadic formal type node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#arglist-formal-type-node)
 encodes a variadic formal type for one or more formal parameters of a procedure signature.
@@ -765,7 +763,7 @@ ast_node = m2c_ast_new_node(AST_ARGLIST, base_type_ident_node, NULL);
 ```
 
 
-### Casting Formal Type ###
+## Casting Formal Type ##
 
 A [**casting formal type node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#casting-formal-type-node)
 encodes a casting formal type for one or more formal parameters of a procedure signature.
@@ -814,7 +812,7 @@ ast_node = m2c_ast_new_node(AST_CAST, base_type_ident_node, NULL);
 ```
 
 
-### ALIAS Type Constructor ###
+## ALIAS Type Constructor ##
 
 An [**alias type node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#alias-type-node)
 encodes the type constructor for an alias type.
@@ -841,7 +839,7 @@ ast_node = m2c_ast_new_node(AST_ALIAS, base_type_node, NULL);
 ```
 
 
-### Subrange Type Constructor ###
+## Subrange Type Constructor ##
 
 A [**subrange type node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#subrange-type-node)
 encodes the type constructor for a subrange type.
@@ -871,12 +869,12 @@ ast_node = m2c_ast_new_node(AST_SUBR,
 ```
 
 
-#### Range Node ####
+## Value Range ##
 
 TO DO
 
 
-### Enumeration Type Constructor ###
+## Enumeration Type Constructor ##
 
 An [**enumeration type node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#enumeration-type-node)
 encodes the type constructor for an enumeration type.
@@ -910,7 +908,7 @@ ast_node = m2c_ast_new_node(AST_ENUM,
 ```
 
 
-### SET Type Constructor ###
+## SET Type Constructor ##
 
 A [**set type node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#set-type-node)
 encodes the type constructor for a set type.
@@ -937,7 +935,7 @@ ast_node = m2c_ast_new_node(AST_SET, base_type_node, NULL);
 ```
 
 
-### ARRAY Type Constructor ###
+## ARRAY Type Constructor ##
 
 An [**array type node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#array-type-node)
 encodes the type constructor for an array type.
@@ -965,7 +963,7 @@ ast_node = m2c_ast_new_node(AST_ARRAY,
 ```
 
 
-### RECORD Type Constructor ###
+## RECORD Type Constructor ##
 
 A [**record type node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#record-type-node)
 encodes the type constructor for a record type.
@@ -1033,7 +1031,7 @@ ast_node = m2c_ast_new_node(AST_RECORD,
 ```
 
 
-### Field List Sequence ###
+## Field List Sequence ##
 
 A [**field list sequence node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#field-list-sequence-node)
 encodes one or more field list definitions within a record type.
@@ -1050,7 +1048,7 @@ where `field_list_seq` is a
 and the list elements are AST nodes of type `m2c_astnode_t`.
 
 
-### Field List ###
+## Field List ##
 
 A [**variable definition node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#variable-definition-node)
 is used to encode a field list definition within a field list sequence node.
@@ -1058,7 +1056,7 @@ is used to encode a field list definition within a field list sequence node.
 See [**Variable Definition**](https://github.com/m2sf/m2c/wiki/AST-Generation-From-Source#var-definition) for details.
 
 
-### POINTER Type Constructor ###
+## POINTER Type Constructor ##
 
 A [**pointer type node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#pointer-type-node)
 encodes the type constructor for a pointer type.
@@ -1085,7 +1083,7 @@ ast_node = m2c_ast_new_node(AST_POINTER, target_type_node, NULL);
 ```
 
 
-### OPAQUE Type Constructor ###
+## OPAQUE Type Constructor ##
 
 A [**type declaration node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#type-declaration-node)
 encodes the type constructor for an opaque type.
@@ -1093,7 +1091,7 @@ encodes the type constructor for an opaque type.
 See [**Type Declaration**](https://github.com/m2sf/m2c/wiki/AST-Generation-From-Source#type-declaration) for details.
 
 
-### PROCEDURE Type Constructor ###
+## PROCEDURE Type Constructor ##
 
 A [**procedure type node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#procedure-type-node)
 encodes the type constructor for a procedure type.
