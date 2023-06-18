@@ -1856,3 +1856,29 @@ ast_node = m2c_ast_new_node(AST_WRITEF,
 ```
 
 
+## NOP Statement ##
+
+A [**nop statement node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#nop-statement-node)
+encodes an empty statement.
+
+#### Encoding ####
+
+```modula-2
+NOP;
+```
+
+is encoded as
+
+```lisp
+(NOP)
+```
+
+#### API Call ####
+
+A nop statement node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
+
+```c
+ast_node = m2c_ast_new_node(AST_NOP, NULL);
+```
+
+
