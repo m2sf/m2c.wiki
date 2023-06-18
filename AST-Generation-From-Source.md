@@ -1033,3 +1033,9 @@ ast_node = m2c_ast_new_node(AST_RECORD,
 ```
 
 
+#### Field List Sequence ####
+
+A [**variable definition node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#variable-definition-node)
+is used to encode a field or field list definition within a record type node.
+
+See [**Variable Definition**]() for details.
