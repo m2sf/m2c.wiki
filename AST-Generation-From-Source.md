@@ -1154,6 +1154,31 @@ where `stmt_list` is a
 and the list elements are AST nodes of type `m2c_astnode_t`.
 
 
+## Assignment Statement ##
+
+An [**assignment statement node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#assignment-statement-node)
+encodes an assignment statement.
+
+#### Encoding ####
+
+```modula-2
+foo := bar;
+```
+
+is encoded as
+
+```lisp
+(ASSIGN (IDENT "foo") (IDENT "bar"))
+```
+
+#### API Call ####
+
+An assignment statement node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
+
+```c
+ast_node = m2c_ast_new_node(AST_ASSIGN,
+  target_designator_node, expr_node, NULL);
+```
 
 
 ## Assignment Statement ##
@@ -1183,30 +1208,55 @@ ast_node = m2c_ast_new_node(AST_ASSIGN,
 ```
 
 
-## COPY Statement ##
+## Increment Statement ##
 
-A [**copy statement node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#copy-statement-node)
-encodes a copy statement.
+An [**increment statement node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#increment-statement-node)
+encodes an increment statement.
 
 #### Encoding ####
 
 ```modula-2
-COPY foo := bar;
+counter++;
 ```
 
 is encoded as
 
 ```lisp
-(COPY (IDENT "foo") (IDENT "bar"))
+(INCR (IDENT "counter"))
 ```
 
 #### API Call ####
 
-A copy statement node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
+An increment statement node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
 
 ```c
-ast_node = m2c_ast_new_node(AST_COPY,
-  target_designator_node, source_designator_node, NULL);
+ast_node = m2c_ast_new_node(AST_INCR, designator_node, NULL);
+```
+
+
+## Decrement Statement ##
+
+An [**decrement statement node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#decrement-statement-node)
+encodes a decrement statement.
+
+#### Encoding ####
+
+```modula-2
+counter--;
+```
+
+is encoded as
+
+```lisp
+(DECR (IDENT "counter"))
+```
+
+#### API Call ####
+
+A decrement statement node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
+
+```c
+ast_node = m2c_ast_new_node(AST_DECR, designator_node, NULL);
 ```
 
 
