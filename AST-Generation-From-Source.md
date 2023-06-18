@@ -1565,6 +1565,9 @@ ast_node = m2c_ast_new_node(AST_ELSIF,
 
 ## CASE Statement ##
 
+A [**case statement node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#case-statement-node)
+encodes a case statement.
+
 TO DO
 
 
@@ -1660,6 +1663,79 @@ A repeat statement node is created using the [**AST API**](https://github.com/m2
 ```c
 ast_node = m2c_ast_new_node(AST_REPEAT,
   stmt_seq_node, expr_node, NULL);
+```
+
+
+## FOR Statement ##
+
+A [**for statement node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#for-statement-node)
+encodes a for statement.
+
+TO DO
+
+
+## EXIT Statement ##
+
+An [**exit statement node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#exit-statement-node)
+encodes an exit statement.
+
+#### Encoding ####
+
+```modula-2
+EXIT;
+```
+
+is encoded as
+
+```lisp
+(EXIT)
+```
+
+#### API Call ####
+
+An exit statement node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
+
+```c
+ast_node = m2c_ast_new_node(AST_EXIT, NULL);
+```
+
+
+## READ Statement ##
+
+A [**read statement node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#read-statement-node)
+encodes a read statement.
+
+#### Encoding ####
+
+```modula-2
+READ foo;
+```
+
+is encoded as
+
+```lisp
+(READ (IDENT "STDIN") (IDENT "foo"))
+```
+and
+
+```modula-2
+READ @file foo;
+```
+
+is encoded as
+
+```lisp
+(READ (IDENT "file") (IDENT "foo"))
+```
+
+
+#### API Call ####
+
+A read statement node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
+
+```c
+ast_node = m2c_ast_new_node(AST_READ,
+  chan_node, designator_node, NULL);
 ```
 
 
