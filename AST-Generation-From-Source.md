@@ -1129,7 +1129,7 @@ encodes one or more statements.
 ```modula-2
 foo := 0;
 baz := 1;
-counter++;
+bar++;
 ```
 
 is encoded as
@@ -1138,7 +1138,7 @@ is encoded as
 (STMTSEQ
   (ASSIGN (IDENT "foo") (INTVAL 0))
   (ASSIGN (IDENT "bar") (INTVAL 1))
-  (ASSIGN (IDENT "counter") (+ (IDENT "counter") (INTVAL 1))))   ; counter := counter + 1
+  (ASSIGN (IDENT "bar") (+ (IDENT "bar") (INTVAL 1))))   ; bar := bar + 1
 ```
 
 #### API Call ####
