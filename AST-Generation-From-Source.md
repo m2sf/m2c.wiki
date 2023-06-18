@@ -1563,4 +1563,36 @@ ast_node = m2c_ast_new_node(AST_ELSIF,
 ```
 
 
+## CASE Statement ##
+
+TO DO
+
+
+## LOOP Statement ##
+
+A [**loop statement node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#release-statement-node)
+encodes a loop statement.
+
+#### Encoding ####
+
+```modula-2
+LOOP
+  Foo(bar)
+END;
+```
+
+is encoded as
+
+```lisp
+(LOOP (PCALL (IDENT "Foo") (IDENT "bar")))
+```
+
+#### API Call ####
+
+A loop statement node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
+
+```c
+ast_node = m2c_ast_new_node(AST_LOOP, stmt_seq_node, NULL);
+```
+
 
