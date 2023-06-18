@@ -808,7 +808,7 @@ ast_node = m2c_ast_new_node(AST_ENUM,
 ```
 
 
-### Set Type Constructor ###
+### SET Type Constructor ###
 
 A [**set type node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#set-type-node)
 encodes the type constructor for a set type.
@@ -830,6 +830,32 @@ A set type node is created using the [**AST API**](https://github.com/m2sf/m2c/b
 
 ```c
 ast_node = m2c_ast_new_node(AST_SET, base_type_node, NULL);
+```
+
+
+### ARRAY Type Constructor ###
+
+An [**array type node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#array-type-node)
+encodes the type constructor for a set type.
+
+#### Encoding ####
+
+```modula-2
+TYPE Str80 = ARRAY 80 OF CHAR;
+```
+
+is encoded as
+
+    (TYPEDEF (IDENT "Str80")
+      (ARRAY (IDENT "CHAR") (INTVAL 80))
+
+#### API Call ####
+
+An array type node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
+
+```c
+ast_node = m2c_ast_new_node(AST_ARRAY,
+  base_type_node, capacity_node, NULL);
 ```
 
 
