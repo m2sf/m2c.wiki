@@ -1119,3 +1119,254 @@ ast_node = m2c_ast_new_node(AST_PROCTYPE,
 ```
 
 
+## Assignment Statement ##
+
+An [**assignment statement node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#assignment-statement-node)
+encodes an assignment statement.
+
+#### Encoding ####
+
+```modula-2
+foo := bar;
+```
+
+is encoded as
+
+```lisp
+(ASSIGN (IDENT "foo") (IDENT "bar"))
+```
+
+#### API Call ####
+
+An assignment statement node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
+
+```c
+ast_node = m2c_ast_new_node(AST_ASSIGN,
+  target_designator_node, expr_node, NULL);
+```
+
+
+## COPY Statement ##
+
+A [**copy statement node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#copy-statement-node)
+encodes a copy statement.
+
+#### Encoding ####
+
+```modula-2
+COPY foo := bar;
+```
+
+is encoded as
+
+```lisp
+(COPY (IDENT "foo") (IDENT "bar"))
+```
+
+#### API Call ####
+
+A copy statement node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
+
+```c
+ast_node = m2c_ast_new_node(AST_COPY,
+  target_designator_node, source_designator_node, NULL);
+```
+
+
+## Procedure Call ##
+
+A [**procedure call node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#procedure-call-node)
+encodes a procedure call.
+
+#### Encoding ####
+
+```modula-2
+Foo;
+```
+
+is encoded as
+
+```lisp
+(PCALL (IDENT "Foo") (EMPTY))
+```
+and
+
+```modula-2
+Bar(baz);
+```
+
+is encoded as
+
+```lisp
+(PCALL (IDENT "Bar") (IDENT "baz"))
+```
+
+
+#### API Call ####
+
+A procedure call node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
+
+```c
+ast_node = m2c_ast_new_node(AST_PCALL,
+  designator_node, arguments_node, NULL);
+```
+
+
+## RETURN Statement ##
+
+A [**return statement node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#return-statement-node)
+encodes a return statement.
+
+#### Encoding ####
+
+```modula-2
+RETURN foo;
+```
+
+is encoded as
+
+```lisp
+(RETURN (IDENT "foo"))
+```
+
+#### API Call ####
+
+A return statement node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
+
+```c
+ast_node = m2c_ast_new_node(AST_RETURN, expr_node, NULL);
+```
+
+
+## NEW Statement ##
+
+A [**new statement node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#new-statement-node)
+encodes a new statement.
+
+#### Encoding ####
+
+```modula-2
+NEW foo;
+```
+
+is encoded as
+
+```lisp
+(NEW (IDENT "foo"))
+```
+
+#### API Call ####
+
+A new statement node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
+
+```c
+ast_node = m2c_ast_new_node(AST_NEW, designator_node, NULL);
+```
+
+
+## NEW ARGLIST Statement ##
+
+A [**new arglist statement node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#new-arglist-statement-node)
+encodes a new statement with initialisation arguments.
+
+#### Encoding ####
+
+```modula-2
+NEW foo := { bar, baz, bam };
+```
+
+is encoded as
+
+```lisp
+(NEWARG (IDENT "foo") (STRUCT "bar" "baz" "bam"))
+```
+
+#### API Call ####
+
+A new arglist statement node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
+
+```c
+ast_node = m2c_ast_new_node(AST_NEWARG,
+  designator_node, designator_or_expr_node, NULL);
+```
+
+
+## NEW CAPACITY Statement ##
+
+A [**new capacity statement node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#new-capacity-statement-node)
+encodes a new statement with capacity argument.
+
+#### Encoding ####
+
+```modula-2
+NEW foo CAPACITY 1000;
+```
+
+is encoded as
+
+```lisp
+(NEWCAP (IDENT "foo") (INTVAL 1000))
+```
+
+#### API Call ####
+
+A new capacity statement node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
+
+```c
+ast_node = m2c_ast_new_node(AST_NEWCAP,
+  designator_node, expr_node, NULL);
+```
+
+
+## RETAIN Statement ##
+
+A [**retain statement node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#retain-statement-node)
+encodes a retain statement.
+
+#### Encoding ####
+
+```modula-2
+RETAIN foo;
+```
+
+is encoded as
+
+```lisp
+(RETAIN (IDENT "foo"))
+```
+
+#### API Call ####
+
+A retain statement node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
+
+```c
+ast_node = m2c_ast_new_node(AST_RETAIN, designator_node, NULL);
+```
+
+
+## RELEASE Statement ##
+
+A [**release statement node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#release-statement-node)
+encodes a release statement.
+
+#### Encoding ####
+
+```modula-2
+RELEASE foo;
+```
+
+is encoded as
+
+```lisp
+(RELEASE (IDENT "foo"))
+```
+
+#### API Call ####
+
+A release statement node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
+
+```c
+ast_node = m2c_ast_new_node(AST_RELEASE, designator_node, NULL);
+```
+
+
