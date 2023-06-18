@@ -182,6 +182,10 @@ is encoded as
 
 ```lisp
 (IMPORT "Foo" "Bar" "Baz")
+```
+and
+
+```lisp
 (RE-EXPORT "Foo" "Baz")
 ```
 
