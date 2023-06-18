@@ -1056,3 +1056,68 @@ A [**variable definition node**](https://github.com/m2sf/m2c/wiki/Abstract-Synta
 is used to encode a field list definition within a field list sequence node.
 
 See [**Variable Definition**](https://github.com/m2sf/m2c/wiki/AST-Generation-From-Source#var-definition) for details.
+
+
+### POINTER Type Constructor ###
+
+A [**pointer type node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#pointer-type-node)
+encodes the type constructor for a pointer type.
+
+#### Encoding ####
+
+```modula-2
+TYPE Foo = POINTER TO Bar;
+```
+
+is encoded as
+
+```lisp
+(TYPEDEF (IDENT "Foo")
+  (POINTER (IDENT "Bar"))
+```
+
+#### API Call ####
+
+A pointer type node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
+
+```c
+ast_node = m2c_ast_new_node(AST_POINTER, target_type_node, NULL);
+```
+
+
+### OPAQUE Type Constructor ###
+
+A [**type declaration node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#type-declaration-node)
+encodes the type constructor for an opaque type.
+
+See [**Type Declaration**](https://github.com/m2sf/m2c/wiki/AST-Generation-From-Source#type-declaration) for details.
+
+
+### PROCEDURE Type Constructor ###
+
+A [**procedure type node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#procedure-type-node)
+encodes the type constructor for a procedure type.
+
+#### Encoding ####
+
+```modula-2
+TYPE Foo = PROCEDURE ( ...  ) : Bam ;
+```
+
+is encoded as
+
+```lisp
+(TYPEDEF (IDENT "Foo")
+  (PROC-TYPE ( ... ) (IDENT "Bam"))
+```
+
+#### API Call ####
+
+A procedure type node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
+
+```c
+ast_node = m2c_ast_new_node(AST_PROCTYPE,
+  formal_type_list_node, ret_type_node, NULL);
+```
+
+
