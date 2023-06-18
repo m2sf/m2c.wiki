@@ -790,13 +790,17 @@ encodes the type constructor for an enumeration type.
 #### Encoding ####
 
 ```modula-2
-TYPE Colour = ( Red, Green, Blue );
+TYPE BaseColour = ( Red, Green, Blue );
+TYPE MoreColour = ( +BaseColour, Orange, Yellow, Purple ); 
 ```
 
 is encoded as
 
-    (TYPEDEF (IDENT "Colour")
+    (TYPEDEF (IDENT "BaseColour")
       (EMPTY) (IDENTLIST "Red" "Green" "Blue"))
+
+    (TYPEDEF (IDENT "MoreColour")
+      (IDENT "BaseColour") (IDENTLIST "Orange" "Yellow" "Purple"))
 
 #### API Call ####
 
@@ -816,13 +820,13 @@ encodes the type constructor for a set type.
 #### Encoding ####
 
 ```modula-2
-TYPE ColourSet = SET OF Colour;
+TYPE ColourSet = SET OF BaseColour;
 ```
 
 is encoded as
 
     (TYPEDEF (IDENT "ColourSet")
-      (SET (IDENT "Colour"))
+      (SET (IDENT "BaseColour"))
 
 #### API Call ####
 
