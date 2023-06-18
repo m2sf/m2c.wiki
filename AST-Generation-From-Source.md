@@ -1236,7 +1236,7 @@ ast_node = m2c_ast_new_node(AST_INCR, designator_node, NULL);
 
 ## Decrement Statement ##
 
-An [**decrement statement node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#decrement-statement-node)
+A [**decrement statement node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#decrement-statement-node)
 encodes a decrement statement.
 
 #### Encoding ####
