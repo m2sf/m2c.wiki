@@ -1426,11 +1426,11 @@ END;
 is encoded as
 
 ```lisp
-(IF
-  (GT (IDENT "n") (INTVAL 0))                     ; condition expression node
-  (ASSIGN (IDENT "n") (INTVAL 1))                 ; if branch statement node
-  (ASSIGN (IDENT "n") (INTVAL (NEG (INTVAL 1)))   ; elsif branch statement node
-  (ASSIGN (IDENT "n") (INTVAL 0)))                ; else branch statement node
+(IF (GT (IDENT "n") (INTVAL 0))                      ; if branch
+  (ASSIGN (IDENT "n") (INTVAL 1))
+  (ELSIF (GT (IDENT "n") (INTVAL 0))                 ; elsif branch
+    (ASSIGN (IDENT "n") (INTVAL (NEG (INTVAL 1))))   
+  (ASSIGN (IDENT "n") (INTVAL 0)))                   ; else branch
 ```
 
 
