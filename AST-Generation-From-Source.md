@@ -940,7 +940,7 @@ ast_node = m2c_ast_new_node(AST_SET, base_type_node, NULL);
 ### ARRAY Type Constructor ###
 
 An [**array type node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#array-type-node)
-encodes the type constructor for a set type.
+encodes the type constructor for an array type.
 
 #### Encoding ####
 
@@ -962,6 +962,41 @@ An array type node is created using the [**AST API**](https://github.com/m2sf/m2
 ```c
 ast_node = m2c_ast_new_node(AST_ARRAY,
   base_type_node, capacity_node, NULL);
+```
+
+
+### RECORD Type Constructor ###
+
+A [**record type node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#record-type-node)
+encodes the type constructor for a record type.
+
+#### Encoding ####
+
+```modula-2
+TYPE Foo = RECORD
+  bar : Bar;
+  baz, bam : Baz
+END;
+```
+
+is encoded as
+
+```lisp
+(TYPEDEF (IDENT "Foo")
+  (RECORD
+    (EMPTY)                                               ; no base type
+    (FIELD-LIST-SEQ
+      (VARDEF (IDENT "bar") (IDENT"Bar")                  ; field list definition
+      (VARDEF (IDENTLIST "baz" "bam") (IDENT "Baz")))))   ; field list definition
+```
+
+#### API Call ####
+
+A record type node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
+
+```c
+ast_node = m2c_ast_new_node(AST_RECORD,
+  base_type_node, field_list_seq_node, NULL);
 ```
 
 
