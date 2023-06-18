@@ -1629,3 +1629,37 @@ ast_node = m2c_ast_new_node(AST_WHILE,
 ```
 
 
+## REPEAT Statement ##
+
+A [**repeat statement node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#repeat-statement-node)
+encodes a repeat statement.
+
+#### Encoding ####
+
+```modula-2
+REPEAT
+  Foo(n);
+  n++
+UNTIL n = 100;
+```
+
+is encoded as
+
+```lisp
+(REPEAT
+  (STMTSEQ
+    (PCALL (IDENT "Foo") (IDENT "n"))
+    (INCR (IDENT "n"))
+  (LT (IDENT "n") (INTVAL 100)))
+```
+
+#### API Call ####
+
+A repeat statement node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
+
+```c
+ast_node = m2c_ast_new_node(AST_REPEAT,
+  stmt_seq_node, expr_node, NULL);
+```
+
+
