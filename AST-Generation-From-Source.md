@@ -1033,7 +1033,24 @@ ast_node = m2c_ast_new_node(AST_RECORD,
 ```
 
 
-#### Field List Sequence ####
+### Field List Sequence ###
+
+A [**field list sequence node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#field-list-sequence-node)
+encodes one or more field list definitions within a record type.
+
+#### API Call ####
+
+A field list sequence node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
+
+```c
+ast_node = m2c_ast_new_list_node(AST_FIELDLISTSEQ, field_list_seq);
+```
+where `field_list_seq` is a
+[**FIFO API**](https://github.com/m2sf/m2c/blob/main/src/lib/fifo/fifo.h) created object of type `fifo_t`
+and the list elements are AST nodes of type `m2c_astnode_t`.
+
+
+#### Field List ####
 
 A [**variable definition node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#variable-definition-node)
 is used to encode a field or field list definition within a record type node.
