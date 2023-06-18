@@ -1528,4 +1528,39 @@ where `elsif_node_list` is a
 and the list elements are AST nodes of type `m2c_astnode_t`.
 
 
+## ELSIF Branch ##
+
+An [**elsif branch node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#elsif-branch-node)
+encodes an elsif branch.
+
+#### Encoding ####
+
+```modula-2
+IF n > 0 THEN
+  n := 1
+ELSIF n < 0 THEN
+  n := -1
+END;
+```
+
+is encoded as
+
+```lisp
+(IF (GT (IDENT "n") (INTVAL 0))              ; if branch
+  (ASSIGN (IDENT "n") (INTVAL 1))
+  (ELSIF (LT (IDENT "n") (INTVAL 0))         ; elsif branch
+    (ASSIGN (IDENT "n") (NEG (INTVAL 1))))
+  (EMPTY))                                   ; no else branch
+```
+
+#### API Call ####
+
+An elsif statement node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
+
+```c
+ast_node = m2c_ast_new_node(AST_ELSIF,
+  expr_node, stmt_seq_node, NULL);
+```
+
+
 
