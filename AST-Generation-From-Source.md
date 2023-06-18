@@ -1181,33 +1181,6 @@ ast_node = m2c_ast_new_node(AST_ASSIGN,
 ```
 
 
-## Assignment Statement ##
-
-An [**assignment statement node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#assignment-statement-node)
-encodes an assignment statement.
-
-#### Encoding ####
-
-```modula-2
-foo := bar;
-```
-
-is encoded as
-
-```lisp
-(ASSIGN (IDENT "foo") (IDENT "bar"))
-```
-
-#### API Call ####
-
-An assignment statement node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
-
-```c
-ast_node = m2c_ast_new_node(AST_ASSIGN,
-  target_designator_node, expr_node, NULL);
-```
-
-
 ## Increment Statement ##
 
 An [**increment statement node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#increment-statement-node)
@@ -1498,27 +1471,6 @@ is encoded as
   (EMPTY)                            ; no elsif branches
   (ASSIGN (IDENT "n") (INTVAL 0)))   ; else branch statement node
 ```
-and
-
-```modula-2
-IF n > 0 THEN
-  n := 1
-ELSIF n < 0 THEN
-  n := -1
-ELSE
-  n := 0
-END;
-```
-
-is encoded as
-
-```lisp
-(IF (GT (IDENT "n") (INTVAL 0))                      ; if branch
-  (ASSIGN (IDENT "n") (INTVAL 1))
-  (ELSIF (GT (IDENT "n") (INTVAL 0))                 ; elsif branch
-    (ASSIGN (IDENT "n") (INTVAL (NEG (INTVAL 1))))   
-  (ASSIGN (IDENT "n") (INTVAL 0)))                   ; else branch
-```
 
 
 #### API Call ####
@@ -1529,5 +1481,51 @@ An if statement node is created using the [**AST API**](https://github.com/m2sf/
 ast_node = m2c_ast_new_node(AST_IF,
   expr_node, stmt_seq_node, elsif_seq_node, else_stmt_seq_node, NULL);
 ```
+
+
+## ELSIF Sequence ##
+
+An [**elsif sequence node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#elsif-sequence-node)
+encodes one or more elsif branch nodes.
+
+#### Encoding ####
+
+```modula-2
+IF n > 999 THEN
+  exp := 3
+ELSIF n > 99 THEN
+  exp := 2
+ELSIF n > 9 THEN
+  exp := 1
+ELSE
+  exp := 0
+END;
+```
+
+is encoded as
+
+```lisp
+(IF (GT (IDENT "n") (INTVAL 999))          ; if branch
+  (ASSIGN (IDENT "exp") (INTVAL 3))
+  (ELSIFSEQ
+    (ELSIF (GT (IDENT "n") (INTVAL 99))    ; first elsif branch
+      (ASSIGN (IDENT "exp") (INTVAL 2))   
+    (ELSIF (GT (IDENT "n") (INTVAL 9))     ; second elsif branch
+      (ASSIGN (IDENT "exp") (INTVAL 1)))   
+  (ASSIGN (IDENT "exp") (INTVAL 0)))       ; else branch
+```
+
+#### API Call ####
+
+An elsif sequence node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
+
+```c
+ast_node = m2c_ast_new_list_node(AST_ELSIFSEQ, elsif_node_list);
+```
+
+where `elsif_node_list` is a
+[**FIFO API**](https://github.com/m2sf/m2c/blob/main/src/lib/fifo/fifo.h) created object of type `fifo_t`
+and the list elements are AST nodes of type `m2c_astnode_t`.
+
 
 
