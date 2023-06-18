@@ -1778,3 +1778,81 @@ ast_node = m2c_ast_new_node(AST_READNEW,
 ```
 
 
+## WRITE Statement ##
+
+A [**write statement node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#write-statement-node)
+encodes a write statement.
+
+#### Encoding ####
+
+```modula-2
+WRITE foo;
+```
+
+is encoded as
+
+```lisp
+(WRITE (IDENT "STDOUT") (IDENT "foo"))
+```
+and
+
+```modula-2
+WRITE @file foo;
+```
+
+is encoded as
+
+```lisp
+(WRITE (IDENT "file") (IDENT "foo"))
+```
+
+
+#### API Call ####
+
+A write statement node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
+
+```c
+ast_node = m2c_ast_new_node(AST_WRITE,
+  chan_node, designator_node, NULL);
+```
+
+
+## Formatted WRITE Statement ##
+
+A [**formatted write statement node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#write--statement-node)
+encodes a write statement with a formatted argument.
+
+#### Encoding ####
+
+```modula-2
+WRITE #("5;2", amount);
+```
+
+is encoded as
+
+```lisp
+(WRITEF (IDENT "STDOUT") (QUOTEDVAL "5;2") (IDENT "amount"))
+```
+and
+
+```modula-2
+WRITE @file #("5;2", amount);
+```
+
+is encoded as
+
+```lisp
+(WRITEF (IDENT "file") (QUOTEDVAL "5;2") (IDENT "amount"))
+```
+
+
+#### API Call ####
+
+A formatted write statement node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
+
+```c
+ast_node = m2c_ast_new_node(AST_WRITEF,
+  chan_node, format_node, designator_node, NULL);
+```
+
+
