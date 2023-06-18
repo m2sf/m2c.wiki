@@ -1370,3 +1370,77 @@ ast_node = m2c_ast_new_node(AST_RELEASE, designator_node, NULL);
 ```
 
 
+## IF Statement ##
+
+An [**if statement node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#if-statement-node)
+encodes an if statement.
+
+#### Encoding ####
+
+```modula-2
+IF n > 0 THEN
+  n := 1
+END;
+```
+
+is encoded as
+
+```lisp
+(IF
+  (GT (IDENT "n") (INTVAL 0))        ; condition expression node
+  (ASSIGN (IDENT "n") (INTVAL 1))    ; if branch statement node
+  (EMPTY)                            ; no elsif branches
+  (EMPTY))                           ; no else branch
+```
+and
+
+```modula-2
+IF n > 0 THEN
+  n := 1
+ELSE
+  n := 0
+END;
+```
+
+is encoded as
+
+```lisp
+(IF
+  (GT (IDENT "n") (INTVAL 0))        ; condition expression node
+  (ASSIGN (IDENT "n") (INTVAL 1))    ; if branch statement node
+  (EMPTY)                            ; no elsif branches
+  (ASSIGN (IDENT "n") (INTVAL 0)))   ; else branch statement node
+```
+and
+
+```modula-2
+IF n > 0 THEN
+  n := 1
+ELSIF n < 0 THEN
+  n := -1
+ELSE
+  n := 0
+END;
+```
+
+is encoded as
+
+```lisp
+(IF
+  (GT (IDENT "n") (INTVAL 0))                     ; condition expression node
+  (ASSIGN (IDENT "n") (INTVAL 1))                 ; if branch statement node
+  (ASSIGN (IDENT "n") (INTVAL (NEG (INTVAL 1)))   ; elsif branch statement node
+  (ASSIGN (IDENT "n") (INTVAL 0)))                ; else branch statement node
+```
+
+
+#### API Call ####
+
+An if statement node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
+
+```c
+ast_node = m2c_ast_new_node(AST_IF,
+  expr_node, stmt_seq_node, elsif_seq_node, else_stmt_seq_node, NULL);
+```
+
+
