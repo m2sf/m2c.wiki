@@ -52,11 +52,12 @@ END Foobar.
 
 is encoded as
 
-    (INTERFACE (IDENT "Foobar")
-      (IMPORT ...)
-      (RE-EXPORT ...)
-      (DECL-LIST ...))
-
+```lisp
+(INTERFACE (IDENT "Foobar")
+  (IMPORT ...)
+  (RE-EXPORT ...)
+  (DECL-LIST ...))
+```
 
 #### API Call ####
 
@@ -84,10 +85,12 @@ END Foobar.
 
 is encoded as
 
-    (IMPLEMENTATION (IDENT Foobar)
-      (IMPORT ...)
-      (DEF-LIST ...)
-      (STMTSEQ ...))
+```lisp
+(IMPLEMENTATION (IDENT "Foobar")
+  (IMPORT ...)
+  (DEF-LIST ...)
+  (STMTSEQ ...))
+```
 
 #### API Call ####
 
@@ -114,10 +117,12 @@ END FooProg.
 
 is encoded as
 
-    (PROGRAM (IDENT FooProg)
-      (IMPORT ...)
-      (DEF-LIST ...)
-      (STMTSEQ ...))
+```lisp
+(PROGRAM (IDENT "FooProg")
+  (IMPORT ...)
+  (DEF-LIST ...)
+  (STMTSEQ ...))
+```
 
 #### API Call ####
 
@@ -143,7 +148,9 @@ IMPORT Baz;
 ```
 is encoded as
 
-    (IMPORT "Foo" "Bar" "Baz")
+```
+(IMPORT "Foo" "Bar" "Baz")
+```
 
 #### API Call ####
 
@@ -173,8 +180,10 @@ IMPORT Baz+;
 
 is encoded as
 
-    (IMPORT "Foo" "Bar" "Baz")
-    (RE-EXPORT "Foo" "Baz")
+```lisp
+(IMPORT "Foo" "Bar" "Baz")
+(RE-EXPORT "Foo" "Baz")
+```
 
 #### API Call ####
 
@@ -206,10 +215,12 @@ PROCEDURE Bam;
 
 is encoded as
 
-    (DECL-LIST
-      (CONSTDEF (IDENT "Foo") (INTVAL 42))
-      (TYPEDEF (IDENT "Bar") (IDENT "Baz"))
-      (PROCDECL (PSIG (IDENT "Bam") (EMPTY) (EMPTY))))
+```lisp
+(DECL-LIST
+  (CONSTDEF (IDENT "Foo") (INTVAL 42))
+  (TYPEDEF (IDENT "Bar") (IDENT "Baz"))
+  (PROCDECL (PSIG (IDENT "Bam") (EMPTY) (EMPTY))))
+```
 
 #### API Call ####
 
@@ -243,13 +254,16 @@ BEGIN
   NOP
 END Bam;
 ```
+
 is encoded as
 
-    (DEF-LIST
-      (CONSTDEF (IDENT "Foo") (INTVAL 42))
-      (TYPEDEF (IDENT "Bar") (IDENT "Baz"))
-      (VARDEF (IDENT "ch") (IDENT "CHAR"))
-      (PROCDEF (PSIG (IDENT "Bam") (EMPTY) (EMPTY) (STMTSEQ (NOP)))))
+```lisp
+(DEF-LIST
+  (CONSTDEF (IDENT "Foo") (INTVAL 42))
+  (TYPEDEF (IDENT "Bar") (IDENT "Baz"))
+  (VARDEF (IDENT "ch") (IDENT "CHAR"))
+  (PROCDEF (PSIG (IDENT "Bam") (EMPTY) (EMPTY) (STMTSEQ (NOP)))))
+```
 
 #### API Call ####
 
@@ -277,7 +291,9 @@ CONST Foo = 42;
 
 is encoded as
 
-    (CONSTDEF (IDENT "Foo") (EMPTY) (INTVAL 42))
+```lisp
+(CONSTDEF (IDENT "Foo") (EMPTY) (INTVAL 42))
+```
 
 #### API Call ####
 
@@ -305,8 +321,10 @@ TYPE BarRec = OPAQUE [AllocSize];
 
 is encoded as
 
-    (TYPEDECL (IDENT "FooPtr") (EMPTY))
-    (TYPEDECL (IDENT "BarRec") (IDENT "AllocSize"))
+```lisp
+(TYPEDECL (IDENT "FooPtr") (EMPTY))
+(TYPEDECL (IDENT "BarRec") (IDENT "AllocSize"))
+```
 
 #### API Call ####
 
@@ -333,7 +351,9 @@ TYPE FooPtr = POINTER TO Foo;
 
 is encoded as
 
-    (TYPEDEF (IDENT "FooPtr") (POINTER (IDENT "Foo"))
+```lisp
+(TYPEDEF (IDENT "FooPtr") (POINTER (IDENT "Foo"))
+```
 
 #### API Call ####
 
@@ -358,7 +378,9 @@ VAR foo, bar : Foobar;
 
 is encoded as
 
-    (VARDECL (IDENTLIST "foo" "bar") (IDENT "Foobar"))
+```lisp
+(VARDECL (IDENTLIST "foo" "bar") (IDENT "Foobar"))
+```
 
 #### API Call ####
 
@@ -385,7 +407,9 @@ VAR foo, bar : Foobar;
 
 is encoded as
 
-    (VARDEF (IDENTLIST "foo" "bar") (IDENT "Foobar"))
+```lisp
+(VARDEF (IDENTLIST "foo" "bar") (IDENT "Foobar"))
+```
 
 #### API Call ####
 
@@ -409,14 +433,14 @@ encodes the procedure signature of a procedure declaration within an interface m
 PROCEDURE default : Foobar;
 ```
 
-```lisp
 is encoded as
 
-    (PROCDECL
-      (PSIG
-        (IDENT "default")   ; procedure identifier
-        (EMPTY)             ; formal parameters
-        (IDENT "Foobar")))  ; return type
+```lisp
+(PROCDECL
+  (PSIG
+    (IDENT "default")   ; procedure identifier
+    (EMPTY)             ; formal parameters
+    (IDENT "Foobar")))  ; return type
 ```
 
 #### API Call ####
@@ -444,14 +468,15 @@ END default;
 ```
 
 is encoded as
+
 ```lisp
-    (PROCDEF
-      (PSIG
-        (IDENT "default")   ; procedure identifier
-        (EMPTY)             ; formal parameters
-        (IDENT "Foobar"))   ; return type
-      (STMTSEQ
-        (RETURN (IDENT "defaultValue"))))
+(PROCDEF
+  (PSIG
+    (IDENT "default")   ; procedure identifier
+    (EMPTY)             ; formal parameters
+    (IDENT "Foobar"))   ; return type
+  (STMTSEQ
+    (RETURN (IDENT "defaultValue"))))
 ```
 
 #### API Call ####
@@ -476,9 +501,14 @@ CONST [TLIMIT] Capacity = 1000;
 
 is encoded as
 
-    (CONSTDEF (IDENT "Capacity") (INTVAL 1000))
+```lisp
+(CONSTDEF (IDENT "Capacity") (INTVAL 1000))
+```
+and
 
-    (BIND-CONST (IDENT "Capacity") (IDENT "TypeIdent") (IDENT "TLIMIT"))
+```lisp
+(BIND-CONST (IDENT "Capacity") (IDENT "TypeIdent") (IDENT "TLIMIT"))
+```
 
 #### API Call ####
 
@@ -508,7 +538,10 @@ is encoded as
         (IDENT "length")                        ; procedure identifier
         (BYVAL (IDENT "str") (IDENT "String"))  ; formal parameters
         (IDENT "LONGCARD")))                    ; return type
+```
+and
 
+```lisp
     (BIND-PROC (IDENT "length") (IDENT "String") (IDENT "LENGTH"))
 ```
 
@@ -564,13 +597,13 @@ PROCEDURE Foo ( bar, baz : Bam );
 is encoded as
 
 ```lisp
-    (PROCDECL
-      (PSIG
-        (IDENT "Foo")               ; procedure identifier
-        (BYVAL
-          (IDENTLIST "bar" "baz")   ; formal parameter identifiers
-          (IDENT "Bam"))            ; formal type identifier
-        (EMPTY)))                   ; no return type
+(PROCDECL
+  (PSIG
+    (IDENT "Foo")               ; procedure identifier
+    (BYVAL
+      (IDENTLIST "bar" "baz")   ; formal parameter identifiers
+      (IDENT "Bam"))            ; formal type identifier
+    (EMPTY)))                   ; no return type
 ```
 
 #### API Call ####
@@ -598,13 +631,13 @@ PROCEDURE Foo ( VAR bar, baz : Bam );
 is encoded as
 
 ```lisp
-    (PROCDECL
-      (PSIG
-        (IDENT "Foo")               ; procedure identifier
-        (BYREF
-          (IDENTLIST "bar" "baz")   ; formal parameter identifiers
-          (IDENT "Bam"))            ; formal type identifier
-        (EMPTY)))                   ; no return type
+(PROCDECL
+  (PSIG
+    (IDENT "Foo")               ; procedure identifier
+    (BYREF
+      (IDENTLIST "bar" "baz")   ; formal parameter identifiers
+      (IDENT "Bam"))            ; formal type identifier
+    (EMPTY)))                   ; no return type
 ```
 
 #### API Call ####
@@ -631,13 +664,13 @@ PROCEDURE Foo ( CONST bar, baz : Bam );
 
 is encoded as
 ```lisp
-    (PROCDECL 
-      (PSIG
-        (IDENT "Foo")               ; procedure identifier
-        (CONSTREF
-          (IDENTLIST "bar" "baz")   ; formal parameter identifiers
-          (IDENT "Bam"))            ; formal type identifier
-        (EMPTY)))                   ; no return type
+(PROCDECL 
+  (PSIG
+    (IDENT "Foo")               ; procedure identifier
+    (CONSTREF
+      (IDENTLIST "bar" "baz")   ; formal parameter identifiers
+      (IDENT "Bam"))            ; formal type identifier
+    (EMPTY)))                   ; no return type
 ```
 
 #### API Call ####
@@ -678,13 +711,13 @@ PROCEDURE Foo ( bar, baz : ARRAY OF Bam );
 is encoded as
 
 ```lisp
-    (PROCDECL
-      (PSIG
-        (IDENT "Foo")               ; procedure identifier
-        (BYVAL
-          (IDENTLIST "bar" "baz")   ; formal parameter identifiers
-          (ARRAYOF "Bam"))          ; open array formal type
-        (EMPTY)))                   ; no return type
+(PROCDECL
+  (PSIG
+    (IDENT "Foo")               ; procedure identifier
+    (BYVAL
+      (IDENTLIST "bar" "baz")   ; formal parameter identifiers
+      (ARRAYOF "Bam"))          ; open array formal type
+    (EMPTY)))                   ; no return type
 ```
 
 #### API Call ####
@@ -710,13 +743,13 @@ PROCEDURE Foo ( bar, baz : ARGLIST OF Bam );
 is encoded as
 
 ```lisp
-    (PROCDECL
-      (PSIG
-        (IDENT "Foo")               ; procedure identifier
-        (BYVAL
-          (IDENTLIST "bar" "baz")   ; formal parameter identifiers
-          (ARGLIST "Bam"))          ; list element type identifier
-        (EMPTY)))                   ; no return type
+(PROCDECL
+  (PSIG
+    (IDENT "Foo")               ; procedure identifier
+    (BYVAL
+      (IDENTLIST "bar" "baz")   ; formal parameter identifiers
+      (ARGLIST "Bam"))          ; list element type identifier
+    (EMPTY)))                   ; no return type
 ```
 
 #### API Call ####
@@ -737,27 +770,35 @@ encodes a casting formal type for one or more formal parameters of a procedure s
 
 ```modula-2
 PROCEDURE Foo ( barPtr : CAST ADDRESS );
+```
+
+is encoded as
+
+```lisp
+(PROCDECL
+  (PSIG
+    (IDENT "Foo")          ; procedure identifier
+    (BYVAL
+      (IDENT "barPtr")     ; formal parameter identifier
+      (CAST "ADDRESS"))    ; casting type identifier
+    (EMPTY)))              ; no return type
+```
+and
+
+```modula-2
 PROCEDURE Baz ( bam : CAST OCTETSEQ );
 ```
 
 is encoded as
 
 ```lisp
-    (PROCDECL
-      (PSIG
-        (IDENT "Foo")          ; procedure identifier
-        (BYVAL
-          (IDENT "barPtr")     ; formal parameter identifier
-          (CAST "ADDRESS"))    ; casting type identifier
-        (EMPTY)))              ; no return type
-
-    (PROCDECL
-      (PSIG
-        (IDENT "Baz")          ; procedure identifier
-        (BYVAL
-          (IDENT "bam")        ; formal type identifier
-          (CAST "OCTETSEQ"))   ; casting type identifier
-        (EMPTY)))              ; no return type
+(PROCDECL
+  (PSIG
+    (IDENT "Baz")          ; procedure identifier
+    (BYVAL
+      (IDENT "bam")        ; formal type identifier
+      (CAST "OCTETSEQ"))   ; casting type identifier
+    (EMPTY)))              ; no return type
 ```
 
 #### API Call ####
@@ -783,8 +824,8 @@ TYPE Foo = ALIAS OF BAR;
 is encoded as
 
 ```lisp
-    (TYPEDEF (IDENT "Foo")    ; alias type identifier
-      (ALIAS (IDENT "Bar"))   ; base type identifier
+(TYPEDEF (IDENT "Foo")    ; alias type identifier
+  (ALIAS (IDENT "Bar"))   ; base type identifier
 ```
 
 #### API Call ####
@@ -810,10 +851,10 @@ TYPE DecDigit = [0 .. 9] OF CARDINAL;
 is encoded as
 
 ```lisp
-    (TYPEDEF (IDENT "DecDigit")           ; subrange type identifier
-      (SUBR
-        (IDENT "CARDINAL")                ; base type identifier
-        (RANGE (INTVAL 0) (INTVAL 9))))   ; value range
+(TYPEDEF (IDENT "DecDigit")           ; subrange type identifier
+  (SUBR
+    (IDENT "CARDINAL")                ; base type identifier
+    (RANGE (INTVAL 0) (INTVAL 9))))   ; value range
 ```
 
 #### API Call ####
@@ -846,13 +887,13 @@ TYPE MoreColour = ( +BaseColour, Orange, Yellow, Purple );
 is encoded as
 
 ```lisp
-    (TYPEDEF (IDENT "BaseColour")               ; enumeration type identifier
-      (EMPTY)                                   ; no base type
-      (IDENTLIST "Red" "Green" "Blue"))         ; enumerated value identifiers
+(TYPEDEF (IDENT "BaseColour")               ; enumeration type identifier
+  (EMPTY)                                   ; no base type
+  (IDENTLIST "Red" "Green" "Blue"))         ; enumerated value identifiers
 
-    (TYPEDEF (IDENT "MoreColour")               ; enumeration type identifier
-      (IDENT "BaseColour")                      ; base type identifier
-      (IDENTLIST "Orange" "Yellow" "Purple"))   ; enumerated value identifiers
+(TYPEDEF (IDENT "MoreColour")               ; enumeration type identifier
+  (IDENT "BaseColour")                      ; base type identifier
+  (IDENTLIST "Orange" "Yellow" "Purple"))   ; enumerated value identifiers
 ```
 
 #### API Call ####
@@ -878,8 +919,10 @@ TYPE ColourSet = SET OF BaseColour;
 
 is encoded as
 
-    (TYPEDEF (IDENT "ColourSet")
-      (SET (IDENT "BaseColour"))
+```lisp
+(TYPEDEF (IDENT "ColourSet")
+  (SET (IDENT "BaseColour"))
+```
 
 #### API Call ####
 
@@ -903,8 +946,10 @@ TYPE Str80 = ARRAY 80 OF CHAR;
 
 is encoded as
 
-    (TYPEDEF (IDENT "Str80")
-      (ARRAY (IDENT "CHAR") (INTVAL 80))
+```lisp
+(TYPEDEF (IDENT "Str80")
+  (ARRAY (IDENT "CHAR") (INTVAL 80))
+```
 
 #### API Call ####
 
