@@ -10,15 +10,21 @@ of a Modula-2 source file. It is the **root node** of the abstract syntax tree.
 
 An interface source file `Foobar.def` is encoded as
 
-    (FILE (FILENAME "Foobar.def") (Key 0xDEADBEEF) (INTERFACE ...))
+```lisp
+(FILE (FILENAME "Foobar.def") (Key 0xDEADBEEF) (INTERFACE ...))
+```
 
 An implementation source file `Foobar.mod` is encoded as
 
-    (FILE (FILENAME "Foobar.mod") (Key 0xCAFEBABE) (IMPLEMENTATION ...))
+```lisp
+(FILE (FILENAME "Foobar.mod") (Key 0xCAFEBABE) (IMPLEMENTATION ...))
+```
 
 A program source file `FooProg.mod` is encoded as
 
-    (FILE (FILENAME "FooProg.mod") (Key 0xCAFED00D) (PROGRAM ...))
+```lisp
+(FILE (FILENAME "FooProg.mod") (Key 0xCAFED00D) (PROGRAM ...))
+```
 
 #### API Call ###
 
