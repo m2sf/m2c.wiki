@@ -148,7 +148,7 @@ IMPORT Baz;
 ```
 is encoded as
 
-```
+```lisp
 (IMPORT "Foo" "Bar" "Baz")
 ```
 
