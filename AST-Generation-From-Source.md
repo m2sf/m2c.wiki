@@ -1739,3 +1739,42 @@ ast_node = m2c_ast_new_node(AST_READ,
 ```
 
 
+## READ NEW Statement ##
+
+A [**read new statement node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#read-new-statement-node)
+encodes a read statement with a NEW prefixed designator.
+
+#### Encoding ####
+
+```modula-2
+READ NEW fooPtr;
+```
+
+is encoded as
+
+```lisp
+(READNEW (IDENT "STDIN") (IDENT "fooPtr"))
+```
+and
+
+```modula-2
+READ @file NEW fooPtr;
+```
+
+is encoded as
+
+```lisp
+(READNEW (IDENT "file") (IDENT "fooPtr"))
+```
+
+
+#### API Call ####
+
+A read new statement node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
+
+```c
+ast_node = m2c_ast_new_node(AST_READNEW,
+  chan_node, designator_node, NULL);
+```
+
+
