@@ -1119,6 +1119,43 @@ ast_node = m2c_ast_new_node(AST_PROCTYPE,
 ```
 
 
+## Statement Sequence ##
+
+A [**statement sequence node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#statement-sequence-node)
+encodes one or more statements.
+
+#### Encoding ####
+
+```modula-2
+foo := 0;
+baz := 1;
+counter++;
+```
+
+is encoded as
+
+```lisp
+(STMTSEQ
+  (ASSIGN (IDENT "foo") (INTVAL 0))
+  (ASSIGN (IDENT "bar") (INTVAL 1))
+  (ASSIGN (IDENT "counter") (+ (IDENT "counter") (INTVAL 1))))   ; counter := counter + 1
+```
+
+#### API Call ####
+
+A statement sequence node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
+
+```c
+ast_node = m2c_ast_new_list_node(AST_STMTSEQ, stmt_list);
+```
+
+where `stmt_list` is a
+[**FIFO API**](https://github.com/m2sf/m2c/blob/main/src/lib/fifo/fifo.h) created object of type `fifo_t`
+and the list elements are AST nodes of type `m2c_astnode_t`.
+
+
+
+
 ## Assignment Statement ##
 
 An [**assignment statement node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#assignment-statement-node)
