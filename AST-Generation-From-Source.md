@@ -1053,6 +1053,6 @@ and the list elements are AST nodes of type `m2c_astnode_t`.
 #### Field List ####
 
 A [**variable definition node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#variable-definition-node)
-is used to encode a field or field list definition within a record type node.
+is used to encode a field or field list definition within a field list sequence node.
 
 See [**Variable Definition**](https://github.com/m2sf/m2c/wiki/AST-Generation-From-Source#var-definition) for details.
