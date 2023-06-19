@@ -2107,7 +2107,7 @@ ast_node = m2c_ast_new_node(AST_IN,
 
 ## Plus Expression ##
 
-A [**plus expression node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#in-expression-node)
+A [**plus expression node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#plus-expression-node)
 encodes an arithmetic addition or set union expression.
 
 **Encoding**
@@ -2129,6 +2129,328 @@ A plus expression node is created using the [**AST API**](https://github.com/m2s
 ```c
 ast_node = m2c_ast_new_node(AST_PLUS,
   left_sub_expr_node, right_sub_expr_node, NULL);
+```
+
+
+## Minus Expression ##
+
+A [**minus expression node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#minus-expression-node)
+encodes an arithmetic subtraction expression.
+
+**Encoding**
+
+```modula-2
+foo - 5
+```
+
+is encoded as
+
+```lisp
+(- (IDENT "foo") (INTVAL 5))
+```
+
+**API Call**
+
+A minus expression node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
+
+```c
+ast_node = m2c_ast_new_node(AST_MINUS,
+  left_sub_expr_node, right_sub_expr_node, NULL);
+```
+
+
+## Unary Minus Expression ##
+
+A [**unary minus expression node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#unary-minus-expression-node)
+encodes an arithmetic negation expression.
+
+**Encoding**
+
+```modula-2
+-1
+```
+
+is encoded as
+
+```lisp
+(NEG (INTVAL 1))
+```
+
+**API Call**
+
+A unary minus expression node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
+
+```c
+ast_node = m2c_ast_new_node(AST_NEG, sub_expr_node, NULL);
+```
+
+
+## Concatenation Expression ##
+
+A [**concatenation expression node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#concatenation-expression-node)
+encodes a concatenation expression.
+
+**Encoding**
+
+```modula-2
+str & "."
+```
+
+is encoded as
+
+```lisp
+(CONCAT (IDENT "str") (QUTEDVAL "."))
+```
+
+**API Call**
+
+A concatenation expression node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
+
+```c
+ast_node = m2c_ast_new_node(AST_CONCAT,
+  left_sub_expr_node, right_sub_expr_node, NULL);
+```
+
+
+## Set Difference Expression ##
+
+A [**set difference expression node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#set-difference-expression-node)
+encodes a set difference expression.
+
+**Encoding**
+
+```modula-2
+setA \ setB
+```
+
+is encoded as
+
+```lisp
+(SETDIFF (IDENT "setA") (IDENT "setB"))
+```
+
+**API Call**
+
+A set difference expression node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
+
+```c
+ast_node = m2c_ast_new_node(AST_SETDIFF,
+  left_sub_expr_node, right_sub_expr_node, NULL);
+```
+
+
+## OR Expression ##
+
+An [**or expression node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#or-expression-node)
+encodes a logical disjunction expression.
+
+**Encoding**
+
+```modula-2
+foo OR bar
+```
+
+is encoded as
+
+```lisp
+(OR (IDENT "foo") (IDENT "bar"))
+```
+
+**API Call**
+
+An or expression node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
+
+```c
+ast_node = m2c_ast_new_node(AST_OR,
+  left_sub_expr_node, right_sub_expr_node, NULL);
+```
+
+
+## Asterisk Expression ##
+
+An [**asterisk expression node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#asterisk-expression-node)
+encodes an arithmetic multiplication or set intersection expression.
+
+**Encoding**
+
+```modula-2
+foo * bar
+```
+
+is encoded as
+
+```lisp
+(* (IDENT "foo") (IDENT "bar"))
+```
+
+**API Call**
+
+An asterisk expression node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
+
+```c
+ast_node = m2c_ast_new_node(AST_STAR,
+  left_sub_expr_node, right_sub_expr_node, NULL);
+```
+
+
+## Solidus Expression ##
+
+A [**solidus expression node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#solidus-expression-node)
+encodes an arithmetic real number division or symmetric set difference expression.
+
+**Encoding**
+
+```modula-2
+foo / bar
+```
+
+is encoded as
+
+```lisp
+(/ (IDENT "foo") (IDENT "bar"))
+```
+
+**API Call**
+
+A solidus expression node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
+
+```c
+ast_node = m2c_ast_new_node(AST_SLASH,
+  left_sub_expr_node, right_sub_expr_node, NULL);
+```
+
+
+## DIV Expression ##
+
+A [**div expression node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#div-expression-node)
+encodes an arithmetic integer division expression.
+
+**Encoding**
+
+```modula-2
+foo DIV bar
+```
+
+is encoded as
+
+```lisp
+(DIV (IDENT "foo") (IDENT "bar"))
+```
+
+**API Call**
+
+A div expression node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
+
+```c
+ast_node = m2c_ast_new_node(AST_DIV,
+  left_sub_expr_node, right_sub_expr_node, NULL);
+```
+
+
+## MOD Expression ##
+
+A [**mod expression node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#mod-expression-node)
+encodes an arithmetic modulus expression.
+
+**Encoding**
+
+```modula-2
+foo MOD bar
+```
+
+is encoded as
+
+```lisp
+(MOD (IDENT "foo") (IDENT "bar"))
+```
+
+**API Call**
+
+A mod expression node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
+
+```c
+ast_node = m2c_ast_new_node(AST_MOD,
+  left_sub_expr_node, right_sub_expr_node, NULL);
+```
+
+
+## AND Expression ##
+
+An [**and expression node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#and-expression-node)
+encodes a logical conjunction expression.
+
+**Encoding**
+
+```modula-2
+foo AND bar
+```
+
+is encoded as
+
+```lisp
+(AND (IDENT "foo") (IDENT "bar"))
+```
+
+**API Call**
+
+An and expression node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
+
+```c
+ast_node = m2c_ast_new_node(AST_AND,
+  left_sub_expr_node, right_sub_expr_node, NULL);
+```
+
+
+## NOT Expression ##
+
+A [**not expression node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#not-expression-node)
+encodes a logical negation expression.
+
+**Encoding**
+
+```modula-2
+NOT foo
+```
+
+is encoded as
+
+```lisp
+(NOT (IDENT "foo"))
+```
+
+**API Call**
+
+A not expression node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
+
+```c
+ast_node = m2c_ast_new_node(AST_NOT, sub_expr_node, NULL);
+```
+
+
+## Type Conversion Expression ##
+
+A [**type conversion expression node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#type-conversion-expression-node)
+encodes a type conversion expression.
+
+**Encoding**
+
+```modula-2
+i :: REAL
+```
+
+is encoded as
+
+```lisp
+(TYPECONV (IDENT "i") (IDENT "REAL"))
+```
+
+**API Call**
+
+A type conversion expression node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
+
+```c
+ast_node = m2c_ast_new_node(AST_TYPECONV,
+  sub_expr_node, target_type_node, NULL);
 ```
 
 
