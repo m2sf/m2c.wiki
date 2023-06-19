@@ -1,3 +1,5 @@
+# Compilation Units #
+
 ## Source File ##
 
 A [**file node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#file-node)
@@ -199,6 +201,8 @@ where `rxp_list` is a
 [**FIFO API**](https://github.com/m2sf/m2c/blob/main/src/lib/fifo/fifo.h) created object of type `fifo_t`
 and the list elements are interned strings of type `intstr_t`.
 
+
+# Definitions and Declarations #
 
 ## Declaration List ##
 
@@ -1118,6 +1122,8 @@ ast_node = m2c_ast_new_node(AST_PROCTYPE,
   formal_type_list_node, ret_type_node, NULL);
 ```
 
+
+# Statements #
 
 ## Statement Sequence ##
 
