@@ -1892,7 +1892,7 @@ ast_node = m2c_ast_new_node(AST_NOP, NULL);
 ## Equality ##
 
 An [**equality expression node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#equality-expression-node)
-encodes a equality expression.
+encodes an equality expression.
 
 **Encoding**
 
@@ -1939,6 +1939,195 @@ An inequality expression node is created using the [**AST API**](https://github.
 
 ```c
 ast_node = m2c_ast_new_node(AST_NEQ,
+  left_sub_expr_node, right_sub_expr_node, NULL);
+```
+
+
+## Less-Than ##
+
+A [**less-than expression node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#less-than-expression-node)
+encodes a less-than expression.
+
+**Encoding**
+
+```modula-2
+foo < 0
+```
+
+is encoded as
+
+```lisp
+(LT (IDENT "foo") (INTVAL 0))
+```
+
+**API Call**
+
+A less-than expression node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
+
+```c
+ast_node = m2c_ast_new_node(AST_LT,
+  left_sub_expr_node, right_sub_expr_node, NULL);
+```
+
+
+## Less-Than-Or-Equal ##
+
+A [**less-than-or-equal expression node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#less-than-or-equal-expression-node)
+encodes a less-than-or-equal expression.
+
+**Encoding**
+
+```modula-2
+foo <= 0
+```
+
+is encoded as
+
+```lisp
+(LTEQ (IDENT "foo") (INTVAL 0))
+```
+
+**API Call**
+
+A less-than-or-equal expression node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
+
+```c
+ast_node = m2c_ast_new_node(AST_LTEQ,
+  left_sub_expr_node, right_sub_expr_node, NULL);
+```
+
+
+## Greater-Than ##
+
+A [**greater-than expression node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#greater-than-expression-node)
+encodes a greater-than expression.
+
+**Encoding**
+
+```modula-2
+foo > 0
+```
+
+is encoded as
+
+```lisp
+(GT (IDENT "foo") (INTVAL 0))
+```
+
+**API Call**
+
+A greater-than expression node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
+
+```c
+ast_node = m2c_ast_new_node(AST_GT,
+  left_sub_expr_node, right_sub_expr_node, NULL);
+```
+
+
+## Greater-Than-Or-Equal ##
+
+A [**greater-than-or-equal expression node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#greater-than-or-equal-expression-node)
+encodes a greater-than-or-equal expression.
+
+**Encoding**
+
+```modula-2
+foo >= 0
+```
+
+is encoded as
+
+```lisp
+(GTEQ (IDENT "foo") (INTVAL 0))
+```
+
+**API Call**
+
+A greater-than-or-equal expression node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
+
+```c
+ast_node = m2c_ast_new_node(AST_GTEQ,
+  left_sub_expr_node, right_sub_expr_node, NULL);
+```
+
+
+## Identity ##
+
+An [**identity expression node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#identity-expression-node)
+encodes an identity expression.
+
+**Encoding**
+
+```modula-2
+foo == bar
+```
+
+is encoded as
+
+```lisp
+(IDTY (IDENT "foo") (IDENT "bar"))
+```
+
+**API Call**
+
+An identity expression node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
+
+```c
+ast_node = m2c_ast_new_node(AST_IDTY,
+  left_sub_expr_node, right_sub_expr_node, NULL);
+```
+
+
+## IN Expression ##
+
+An [**in expression node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#in-expression-node)
+encodes a membership test expression.
+
+**Encoding**
+
+```modula-2
+elem IN set
+```
+
+is encoded as
+
+```lisp
+(IN (IDENT "elem") (IDENT "set"))
+```
+
+**API Call**
+
+An in expression node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
+
+```c
+ast_node = m2c_ast_new_node(AST_IN,
+  left_sub_expr_node, right_sub_expr_node, NULL);
+```
+
+
+## Plus Expression ##
+
+A [**plus expression node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#in-expression-node)
+encodes an arithmetic addition or set union expression.
+
+**Encoding**
+
+```modula-2
+foo + 5
+```
+
+is encoded as
+
+```lisp
+(+ (IDENT "foo") (INTVAL 5))
+```
+
+**API Call**
+
+A plus expression node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
+
+```c
+ast_node = m2c_ast_new_node(AST_PLUS,
   left_sub_expr_node, right_sub_expr_node, NULL);
 ```
 
