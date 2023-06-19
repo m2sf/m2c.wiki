@@ -202,7 +202,7 @@ where `rxp_list` is a
 and the list elements are interned strings of type `intstr_t`.
 
 
-# Definitions and Declarations #
+# Declarations and Definitions #
 
 ## Declaration List ##
 
