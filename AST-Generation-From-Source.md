@@ -6,7 +6,7 @@ A [**file node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#file-nod
 encodes the filename, checksum (module key) and source code (compilation unit)
 of a Modula-2 source file. It is the **root node** of the abstract syntax tree.
 
-#### Encodings ####
+**Encoding**
 
 An interface source file `Foobar.def` is encoded as
 
@@ -26,7 +26,7 @@ A program source file `FooProg.mod` is encoded as
 (FILE (FILENAME "FooProg.mod") (Key 0xCAFED00D) (PROGRAM ...))
 ```
 
-#### API Call ###
+**API Call**
 
 A file node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
 
@@ -42,7 +42,7 @@ An [**interface module node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-
 encodes the module identifier, import list, re-export list, definitions and declarations within an
 interface module.
 
-#### Encoding ####
+**Encoding**
 
 ```modula-2
 INTERFACE MODULE Foobar;
@@ -59,7 +59,7 @@ is encoded as
   (DECL-LIST ...))
 ```
 
-#### API Call ####
+**API Call**
 
 An interface module node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
 
@@ -75,7 +75,7 @@ An [**implementation module node**](https://github.com/m2sf/m2c/wiki/Abstract-Sy
 encodes the module identifier, import list, definitions and initialisation code of an implementation
 module.
 
-#### Encoding ####
+**Encoding**
 
 ```modula-2
 IMPLEMENTATION MODULE Foobar;
@@ -92,7 +92,7 @@ is encoded as
   (STMTSEQ ...))
 ```
 
-#### API Call ####
+**API Call**
 
 An implementation module node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
 
@@ -107,7 +107,7 @@ ast_node = m2c_ast_new_node(AST_IMPLEMENTATION,
 A [**program module node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#program-module-node)
 encodes the module identifier, import list, definitions and execution code of a program module.
 
-#### Encoding ####
+**Encoding**
 
 ```modula-2
 MODULE FooProg;
@@ -124,7 +124,7 @@ is encoded as
   (STMTSEQ ...))
 ```
 
-#### API Call ####
+**API Call**
 
 A program module node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
 
@@ -140,7 +140,7 @@ An [**import list node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#
 encodes all imported library identifiers within an interface module in the order they appear in
 the Modula-2 source.
 
-#### Encoding ####
+**Encoding**
 
 ```modula-2
 IMPORT Foo, Bar;
@@ -152,7 +152,7 @@ is encoded as
 (IMPORT "Foo" "Bar" "Baz")
 ```
 
-#### API Call ####
+**API Call**
 
 An import list node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
 
@@ -171,7 +171,7 @@ A [**re-export list node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tre
 encodes all re-exported library identifiers within an interface module in the order they appear within
 the Modula-2 source.
 
-#### Encoding ####
+**Encoding**
 
 ```modula-2
 IMPORT Foo+, Bar;
@@ -189,7 +189,7 @@ and
 (RE-EXPORT "Foo" "Baz")
 ```
 
-#### API Call ####
+**API Call**
 
 A re-export list node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
 
@@ -211,7 +211,7 @@ encodes all definitions and declarations within an interface module in the order
 Modula-2 source.
 
 
-#### Encoding ####
+**Encoding**
 
 ```modula-2
 CONST Foo = 42;
@@ -228,7 +228,7 @@ is encoded as
   (PROCDECL (PSIG (IDENT "Bam") (EMPTY) (EMPTY))))
 ```
 
-#### API Call ####
+**API Call**
 
 A declaration list node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
 
@@ -248,7 +248,7 @@ encodes all definitions within an implementation or program module in the order 
 Modula-2 source.
 
 
-#### Encoding ####
+**Encoding**
 
 ```modula-2
 CONST Foo = 42;
@@ -271,7 +271,7 @@ is encoded as
   (PROCDEF (PSIG (IDENT "Bam") (EMPTY) (EMPTY) (STMTSEQ (NOP)))))
 ```
 
-#### API Call ####
+**API Call**
 
 A definition list node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
 
@@ -289,7 +289,7 @@ and the list elements are AST nodes of type `m2c_astnode_t`.
 A [**constant definition node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#constant-definition-node)
 encodes the identifier, optionally a type, and the value expression of a constant definition.
 
-#### Encoding ####
+**Encoding**
 
 ```modula-2
 CONST Foo = 42;
@@ -301,7 +301,7 @@ is encoded as
 (CONSTDEF (IDENT "Foo") (EMPTY) (INTVAL 42))
 ```
 
-#### API Call ####
+**API Call**
 
 A constant definition node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
 
@@ -318,7 +318,7 @@ A [**type declaration node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-T
 encodes the identifier, and optionally the allocation size of a type declaration within an
 interface module.
 
-#### Encoding ####
+**Encoding**
 
 ```modula-2
 TYPE FooPtr = OPAQUE;
@@ -332,7 +332,7 @@ is encoded as
 (TYPEDECL (IDENT "BarRec") (IDENT "AllocSize"))
 ```
 
-#### API Call ####
+**API Call**
 
 A type declaration node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
 
@@ -349,7 +349,7 @@ A [**type definition node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tr
 encodes the identifier and type constructor of a type definition within an interface, implementation or
 program module.
 
-#### Encoding ####
+**Encoding**
 
 ```modula-2
 TYPE FooPtr = POINTER TO Foo;
@@ -361,7 +361,7 @@ is encoded as
 (TYPEDEF (IDENT "FooPtr") (POINTER (IDENT "Foo"))
 ```
 
-#### API Call ####
+**API Call**
 
 A type definition node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
 
@@ -376,7 +376,7 @@ ast_node = m2c_ast_new_node(AST_TYPEDEF,
 A [**variable declaration node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#variable-declaration-node)
 encodes the identifier or identifier list, and type of a variable definition within an interface module.
 
-#### Encoding ####
+**Encoding**
 
 ```modula-2
 VAR foo, bar : Foobar;
@@ -388,7 +388,7 @@ is encoded as
 (VARDECL (IDENTLIST "foo" "bar") (IDENT "Foobar"))
 ```
 
-#### API Call ####
+**API Call**
 
 A variable declaration node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
 
@@ -405,7 +405,7 @@ A [**variable definition node**](https://github.com/m2sf/m2c/wiki/Abstract-Synta
 encodes the identifier or identifier list, and type of a variable definition within an implementation or
 program module.
 
-#### Encoding ####
+**Encoding**
 
 ```modula-2
 VAR foo, bar : Foobar;
@@ -417,7 +417,7 @@ is encoded as
 (VARDEF (IDENTLIST "foo" "bar") (IDENT "Foobar"))
 ```
 
-#### API Call ####
+**API Call**
 
 A variable definition node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
 
@@ -433,7 +433,7 @@ where `ident_node` may be an identifier or identifier list node, and `type_node`
 A [**procedure declaration node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#procedure-declaration-node)
 encodes the procedure signature of a procedure declaration within an interface module.
 
-#### Encoding ####
+**Encoding**
 
 ```modula-2
 PROCEDURE default : Foobar;
@@ -449,7 +449,7 @@ is encoded as
     (IDENT "Foobar")))  ; return type
 ```
 
-#### API Call ####
+**API Call**
 
 A procedure declaration node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
 
@@ -464,7 +464,7 @@ ast_node = m2c_ast_new_node(AST_PROCDECL,
 A [**procedure definition node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#procedure-definition-node)
 encodes the procedure signature and body of a procedure definition within an implementation or program module.
 
-#### Encoding ####
+**Encoding**
 
 ```modula-2
 PROCEDURE default : Foobar;
@@ -485,7 +485,7 @@ is encoded as
     (RETURN (IDENT "defaultValue"))))
 ```
 
-#### API Call ####
+**API Call**
 
 A procedure definition node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
 
@@ -499,7 +499,7 @@ ast_node = m2c_ast_new_node(AST_PROCDEF,
 A [**constant binding node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#constant-binding-node)
 encodes the binding of a constant definition within an interface module.
 
-#### Encoding ####
+**Encoding**
 
 ```modula-2
 CONST [TLIMIT] Capacity = 1000;
@@ -516,7 +516,7 @@ and
 (BIND-CONST (IDENT "Capacity") (IDENT "TypeIdent") (IDENT "TLIMIT"))
 ```
 
-#### API Call ####
+**API Call**
 
 A constant binding node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
 
@@ -531,7 +531,7 @@ ast_node = m2c_ast_new_node(AST_BINDCONST,
 A [**procedure binding node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#procedure-binding-node)
 encodes the binding of a procedure declaration within an interface module.
 
-#### Encoding ####
+**Encoding**
 
 ```modula-2
 PROCEDURE [LENGTH] length ( str : String ) : LONGCARD ;
@@ -539,19 +539,19 @@ PROCEDURE [LENGTH] length ( str : String ) : LONGCARD ;
 
 is encoded as
 ```lisp
-    (PROCDECL
-      (PSIG
-        (IDENT "length")                        ; procedure identifier
-        (BYVAL (IDENT "str") (IDENT "String"))  ; formal parameters
-        (IDENT "LONGCARD")))                    ; return type
+ (PROCDECL
+   (PSIG
+     (IDENT "length")                        ; procedure identifier
+     (BYVAL (IDENT "str") (IDENT "String"))  ; formal parameters
+     (IDENT "LONGCARD")))                    ; return type
 ```
 and
 
 ```lisp
-    (BIND-PROC (IDENT "length") (IDENT "String") (IDENT "LENGTH"))
+(BIND-PROC (IDENT "length") (IDENT "String") (IDENT "LENGTH"))
 ```
 
-#### API Call ####
+**API Call**
 
 A procedure binding node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
 
@@ -565,7 +565,7 @@ ast_node = m2c_ast_new_node(AST_BINDPROC,
 A [**formal parameters sequence node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#formal-parameters-sequence-node)
 encodes the formal parameters of a procedure signature.
 
-#### API Call ####
+**API Call**
 
 A formal parameters sequence node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
 
@@ -594,7 +594,7 @@ There are three kinds:
 A [**BYVAL formal parameters node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#byval-formal-parameters-node)
 encodes one or more formal by-value parameters of a procedure signature.
 
-#### Encoding ####
+**Encoding**
 
 ```modula-2
 PROCEDURE Foo ( bar, baz : Bam );
@@ -612,7 +612,7 @@ is encoded as
     (EMPTY)))                   ; no return type
 ```
 
-#### API Call ####
+**API Call**
 
 A BYVAL formal parameters node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
 
@@ -628,7 +628,7 @@ where `id_node` may be an identifier or identifier list node.
 A [**BYREF formal parameters node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#byref-formal-parameters-node)
 encodes one or more formal by-reference parameters of a procedure signature.
 
-#### Encoding ####
+**Encoding**
 
 ```modula-2
 PROCEDURE Foo ( VAR bar, baz : Bam );
@@ -646,7 +646,7 @@ is encoded as
     (EMPTY)))                   ; no return type
 ```
 
-#### API Call ####
+**API Call**
 
 A BYREF formal parameters node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
 
@@ -662,7 +662,7 @@ where `id_node` may be an identifier or identifier list node.
 A [**CONSTREF formal parameters node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#constref-formal-parameters-node)
 encodes one or more formal immutable by-reference parameters of a procedure signature.
 
-#### Encoding ####
+**Encoding**
 
 ```modula-2
 PROCEDURE Foo ( CONST bar, baz : Bam );
@@ -679,7 +679,7 @@ is encoded as
     (EMPTY)))                   ; no return type
 ```
 
-#### API Call ####
+**API Call**
 
 A CONSTREF formal parameters node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
 
@@ -708,7 +708,7 @@ There are four kinds:
 An [**open array formal type node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#open-array-formal-type-node)
 encodes an open array formal type for one or more formal parameters of a procedure signature.
 
-#### Encoding ####
+**Encoding**
 
 ```modula-2
 PROCEDURE Foo ( bar, baz : ARRAY OF Bam );
@@ -726,7 +726,7 @@ is encoded as
     (EMPTY)))                   ; no return type
 ```
 
-#### API Call ####
+**API Call**
 
 An open array formal type node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
 
@@ -740,7 +740,7 @@ ast_node = m2c_ast_new_node(AST_ARRAYOF, base_type_ident_node, NULL);
 A [**variadic formal type node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#arglist-formal-type-node)
 encodes a variadic formal type for one or more formal parameters of a procedure signature.
 
-#### Encoding ####
+**Encoding**
 
 ```modula-2
 PROCEDURE Foo ( bar, baz : ARGLIST OF Bam );
@@ -758,7 +758,7 @@ is encoded as
     (EMPTY)))                   ; no return type
 ```
 
-#### API Call ####
+**API Call**
 
 A variadic formal type node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
 
@@ -772,7 +772,7 @@ ast_node = m2c_ast_new_node(AST_ARGLIST, base_type_ident_node, NULL);
 A [**casting formal type node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#casting-formal-type-node)
 encodes a casting formal type for one or more formal parameters of a procedure signature.
 
-#### Encoding ####
+**Encoding**
 
 ```modula-2
 PROCEDURE Foo ( barPtr : CAST ADDRESS );
@@ -807,7 +807,7 @@ is encoded as
     (EMPTY)))              ; no return type
 ```
 
-#### API Call ####
+**API Call**
 
 A casting formal type node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
 
@@ -821,7 +821,7 @@ ast_node = m2c_ast_new_node(AST_CAST, base_type_ident_node, NULL);
 An [**alias type node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#alias-type-node)
 encodes the type constructor for an alias type.
 
-#### Encoding ####
+**Encoding**
 
 ```modula-2
 TYPE Foo = ALIAS OF BAR;
@@ -834,7 +834,7 @@ is encoded as
   (ALIAS (IDENT "Bar"))   ; base type identifier
 ```
 
-#### API Call ####
+**API Call**
 
 An alias type node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
 
@@ -848,7 +848,7 @@ ast_node = m2c_ast_new_node(AST_ALIAS, base_type_node, NULL);
 A [**subrange type node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#subrange-type-node)
 encodes the type constructor for a subrange type.
 
-#### Encoding ####
+**Encoding**
 
 ```modula-2
 TYPE DecDigit = [0 .. 9] OF CARDINAL;
@@ -863,7 +863,7 @@ is encoded as
     (RANGE (INTVAL 0) (INTVAL 9))))   ; value range
 ```
 
-#### API Call ####
+**API Call**
 
 A subrange type node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
 
@@ -883,7 +883,7 @@ TO DO
 An [**enumeration type node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#enumeration-type-node)
 encodes the type constructor for an enumeration type.
 
-#### Encoding ####
+**Encoding**
 
 ```modula-2
 TYPE BaseColour = ( Red, Green, Blue );
@@ -902,7 +902,7 @@ is encoded as
   (IDENTLIST "Orange" "Yellow" "Purple"))   ; enumerated value identifiers
 ```
 
-#### API Call ####
+**API Call**
 
 An enumeration type node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
 
@@ -917,7 +917,7 @@ ast_node = m2c_ast_new_node(AST_ENUM,
 A [**set type node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#set-type-node)
 encodes the type constructor for a set type.
 
-#### Encoding ####
+**Encoding**
 
 ```modula-2
 TYPE ColourSet = SET OF BaseColour;
@@ -930,7 +930,7 @@ is encoded as
   (SET (IDENT "BaseColour"))
 ```
 
-#### API Call ####
+**API Call**
 
 A set type node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
 
@@ -944,7 +944,7 @@ ast_node = m2c_ast_new_node(AST_SET, base_type_node, NULL);
 An [**array type node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#array-type-node)
 encodes the type constructor for an array type.
 
-#### Encoding ####
+**Encoding**
 
 ```modula-2
 TYPE Str80 = ARRAY 80 OF CHAR;
@@ -957,7 +957,7 @@ is encoded as
   (ARRAY (IDENT "CHAR") (INTVAL 80))
 ```
 
-#### API Call ####
+**API Call**
 
 An array type node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
 
@@ -972,7 +972,7 @@ ast_node = m2c_ast_new_node(AST_ARRAY,
 A [**record type node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#record-type-node)
 encodes the type constructor for a record type.
 
-#### Encoding ####
+**Encoding**
 
 ```modula-2
 TYPE Foo = RECORD
@@ -1025,7 +1025,7 @@ and
 ```
 
 
-#### API Call ####
+**API Call**
 
 A record type node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
 
@@ -1040,7 +1040,7 @@ ast_node = m2c_ast_new_node(AST_RECORD,
 A [**field list sequence node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#field-list-sequence-node)
 encodes one or more field list definitions within a record type.
 
-#### API Call ####
+**API Call**
 
 A field list sequence node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
 
@@ -1065,7 +1065,7 @@ See [**Variable Definition**](https://github.com/m2sf/m2c/wiki/AST-Generation-Fr
 A [**pointer type node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#pointer-type-node)
 encodes the type constructor for a pointer type.
 
-#### Encoding ####
+**Encoding**
 
 ```modula-2
 TYPE Foo = POINTER TO Bar;
@@ -1078,7 +1078,7 @@ is encoded as
   (POINTER (IDENT "Bar"))
 ```
 
-#### API Call ####
+**API Call**
 
 A pointer type node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
 
@@ -1100,7 +1100,7 @@ See [**Type Declaration**](https://github.com/m2sf/m2c/wiki/AST-Generation-From-
 A [**procedure type node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#procedure-type-node)
 encodes the type constructor for a procedure type.
 
-#### Encoding ####
+**Encoding**
 
 ```modula-2
 TYPE Foo = PROCEDURE ( ...  ) : Bam ;
@@ -1113,7 +1113,7 @@ is encoded as
   (PROC-TYPE ( ... ) (IDENT "Bam"))
 ```
 
-#### API Call ####
+**API Call**
 
 A procedure type node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
 
@@ -1130,7 +1130,7 @@ ast_node = m2c_ast_new_node(AST_PROCTYPE,
 A [**statement sequence node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#statement-sequence-node)
 encodes one or more statements.
 
-#### Encoding ####
+**Encoding**
 
 ```modula-2
 foo := 0;
@@ -1147,7 +1147,7 @@ is encoded as
   (INCR (IDENT "counter")))
 ```
 
-#### API Call ####
+**API Call**
 
 A statement sequence node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
 
@@ -1165,7 +1165,7 @@ and the list elements are AST nodes of type `m2c_astnode_t`.
 An [**assignment statement node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#assignment-statement-node)
 encodes an assignment statement.
 
-#### Encoding ####
+**Encoding**
 
 ```modula-2
 foo := bar;
@@ -1177,7 +1177,7 @@ is encoded as
 (ASSIGN (IDENT "foo") (IDENT "bar"))
 ```
 
-#### API Call ####
+**API Call**
 
 An assignment statement node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
 
@@ -1192,7 +1192,7 @@ ast_node = m2c_ast_new_node(AST_ASSIGN,
 An [**increment statement node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#increment-statement-node)
 encodes an increment statement.
 
-#### Encoding ####
+**Encoding**
 
 ```modula-2
 counter++;
@@ -1204,7 +1204,7 @@ is encoded as
 (INCR (IDENT "counter"))
 ```
 
-#### API Call ####
+**API Call**
 
 An increment statement node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
 
@@ -1218,7 +1218,7 @@ ast_node = m2c_ast_new_node(AST_INCR, designator_node, NULL);
 A [**decrement statement node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#decrement-statement-node)
 encodes a decrement statement.
 
-#### Encoding ####
+**Encoding**
 
 ```modula-2
 counter--;
@@ -1230,7 +1230,7 @@ is encoded as
 (DECR (IDENT "counter"))
 ```
 
-#### API Call ####
+**API Call**
 
 A decrement statement node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
 
@@ -1244,7 +1244,7 @@ ast_node = m2c_ast_new_node(AST_DECR, designator_node, NULL);
 A [**procedure call node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#procedure-call-node)
 encodes a procedure call.
 
-#### Encoding ####
+**Encoding**
 
 ```modula-2
 Foo;
@@ -1268,7 +1268,7 @@ is encoded as
 ```
 
 
-#### API Call ####
+**API Call**
 
 A procedure call node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
 
@@ -1283,7 +1283,7 @@ ast_node = m2c_ast_new_node(AST_PCALL,
 A [**return statement node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#return-statement-node)
 encodes a return statement.
 
-#### Encoding ####
+**Encoding**
 
 ```modula-2
 RETURN foo;
@@ -1295,7 +1295,7 @@ is encoded as
 (RETURN (IDENT "foo"))
 ```
 
-#### API Call ####
+**API Call**
 
 A return statement node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
 
@@ -1309,7 +1309,7 @@ ast_node = m2c_ast_new_node(AST_RETURN, expr_node, NULL);
 A [**new statement node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#new-statement-node)
 encodes a new statement.
 
-#### Encoding ####
+**Encoding**
 
 ```modula-2
 NEW foo;
@@ -1321,7 +1321,7 @@ is encoded as
 (NEW (IDENT "foo"))
 ```
 
-#### API Call ####
+**API Call**
 
 A new statement node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
 
@@ -1335,7 +1335,7 @@ ast_node = m2c_ast_new_node(AST_NEW, designator_node, NULL);
 A [**new arglist statement node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#new-arglist-statement-node)
 encodes a new statement with initialisation arguments.
 
-#### Encoding ####
+**Encoding**
 
 ```modula-2
 NEW foo := { bar, baz, bam };
@@ -1347,7 +1347,7 @@ is encoded as
 (NEWARG (IDENT "foo") (STRUCT "bar" "baz" "bam"))
 ```
 
-#### API Call ####
+**API Call**
 
 A new arglist statement node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
 
@@ -1362,7 +1362,7 @@ ast_node = m2c_ast_new_node(AST_NEWARG,
 A [**new capacity statement node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#new-capacity-statement-node)
 encodes a new statement with capacity argument.
 
-#### Encoding ####
+**Encoding**
 
 ```modula-2
 NEW foo CAPACITY 1000;
@@ -1374,7 +1374,7 @@ is encoded as
 (NEWCAP (IDENT "foo") (INTVAL 1000))
 ```
 
-#### API Call ####
+**API Call**
 
 A new capacity statement node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
 
@@ -1389,7 +1389,7 @@ ast_node = m2c_ast_new_node(AST_NEWCAP,
 A [**retain statement node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#retain-statement-node)
 encodes a retain statement.
 
-#### Encoding ####
+**Encoding**
 
 ```modula-2
 RETAIN foo;
@@ -1401,7 +1401,7 @@ is encoded as
 (RETAIN (IDENT "foo"))
 ```
 
-#### API Call ####
+**API Call**
 
 A retain statement node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
 
@@ -1415,7 +1415,7 @@ ast_node = m2c_ast_new_node(AST_RETAIN, designator_node, NULL);
 A [**release statement node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#release-statement-node)
 encodes a release statement.
 
-#### Encoding ####
+**Encoding**
 
 ```modula-2
 RELEASE foo;
@@ -1427,7 +1427,7 @@ is encoded as
 (RELEASE (IDENT "foo"))
 ```
 
-#### API Call ####
+**API Call**
 
 A release statement node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
 
@@ -1441,7 +1441,7 @@ ast_node = m2c_ast_new_node(AST_RELEASE, designator_node, NULL);
 An [**if statement node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#if-statement-node)
 encodes an if statement.
 
-#### Encoding ####
+**Encoding**
 
 ```modula-2
 IF n > 0 THEN
@@ -1479,7 +1479,7 @@ is encoded as
 ```
 
 
-#### API Call ####
+**API Call**
 
 An if statement node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
 
@@ -1494,7 +1494,7 @@ ast_node = m2c_ast_new_node(AST_IF,
 An [**elsif sequence node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#elsif-sequence-node)
 encodes one or more elsif branch nodes.
 
-#### Encoding ####
+**Encoding**
 
 ```modula-2
 IF n > 999 THEN
@@ -1521,7 +1521,7 @@ is encoded as
   (ASSIGN (IDENT "exp") (INTVAL 0)))       ; else branch
 ```
 
-#### API Call ####
+**API Call**
 
 An elsif sequence node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
 
@@ -1539,7 +1539,7 @@ and the list elements are AST nodes of type `m2c_astnode_t`.
 An [**elsif branch node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#elsif-branch-node)
 encodes an elsif branch.
 
-#### Encoding ####
+**Encoding**
 
 ```modula-2
 IF n > 0 THEN
@@ -1559,7 +1559,7 @@ is encoded as
   (EMPTY))                                   ; no else branch
 ```
 
-#### API Call ####
+**API Call**
 
 An elsif statement node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
 
@@ -1582,7 +1582,7 @@ TO DO
 A [**loop statement node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#loop-statement-node)
 encodes a loop statement.
 
-#### Encoding ####
+**Encoding**
 
 ```modula-2
 LOOP
@@ -1596,7 +1596,7 @@ is encoded as
 (LOOP (PCALL (IDENT "Foo") (IDENT "bar")))
 ```
 
-#### API Call ####
+**API Call**
 
 A loop statement node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
 
@@ -1610,7 +1610,7 @@ ast_node = m2c_ast_new_node(AST_LOOP, stmt_seq_node, NULL);
 A [**while statement node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#while-statement-node)
 encodes a while statement.
 
-#### Encoding ####
+**Encoding**
 
 ```modula-2
 WHILE n < 100 DO
@@ -1628,7 +1628,7 @@ is encoded as
     (INCR (IDENT "n")))
 ```
 
-#### API Call ####
+**API Call**
 
 A while statement node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
 
@@ -1643,7 +1643,7 @@ ast_node = m2c_ast_new_node(AST_WHILE,
 A [**repeat statement node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#repeat-statement-node)
 encodes a repeat statement.
 
-#### Encoding ####
+**Encoding**
 
 ```modula-2
 REPEAT
@@ -1662,7 +1662,7 @@ is encoded as
   (LT (IDENT "n") (INTVAL 100)))
 ```
 
-#### API Call ####
+**API Call**
 
 A repeat statement node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
 
@@ -1685,7 +1685,7 @@ TO DO
 An [**exit statement node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#exit-statement-node)
 encodes an exit statement.
 
-#### Encoding ####
+**Encoding**
 
 ```modula-2
 EXIT;
@@ -1697,7 +1697,7 @@ is encoded as
 (EXIT)
 ```
 
-#### API Call ####
+**API Call**
 
 An exit statement node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
 
@@ -1711,7 +1711,7 @@ ast_node = m2c_ast_new_node(AST_EXIT, NULL);
 A [**read statement node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#read-statement-node)
 encodes a read statement.
 
-#### Encoding ####
+**Encoding**
 
 ```modula-2
 READ foo;
@@ -1735,7 +1735,7 @@ is encoded as
 ```
 
 
-#### API Call ####
+**API Call**
 
 A read statement node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
 
@@ -1750,7 +1750,7 @@ ast_node = m2c_ast_new_node(AST_READ,
 A [**read new statement node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#read-new-statement-node)
 encodes a read statement with a NEW prefixed designator.
 
-#### Encoding ####
+**Encoding**
 
 ```modula-2
 READ NEW fooPtr;
@@ -1774,7 +1774,7 @@ is encoded as
 ```
 
 
-#### API Call ####
+**API Call**
 
 A read new statement node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
 
@@ -1789,7 +1789,7 @@ ast_node = m2c_ast_new_node(AST_READNEW,
 A [**write statement node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#write-statement-node)
 encodes a write statement.
 
-#### Encoding ####
+**Encoding**
 
 ```modula-2
 WRITE foo;
@@ -1813,7 +1813,7 @@ is encoded as
 ```
 
 
-#### API Call ####
+**API Call**
 
 A write statement node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
 
@@ -1828,7 +1828,7 @@ ast_node = m2c_ast_new_node(AST_WRITE,
 A [**formatted write statement node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#write--statement-node)
 encodes a write statement with a formatted argument.
 
-#### Encoding ####
+**Encoding**
 
 ```modula-2
 WRITE #("5;2", amount);
@@ -1852,7 +1852,7 @@ is encoded as
 ```
 
 
-#### API Call ####
+**API Call**
 
 A formatted write statement node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
 
@@ -1867,7 +1867,7 @@ ast_node = m2c_ast_new_node(AST_WRITEF,
 A [**nop statement node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#nop-statement-node)
 encodes an empty statement.
 
-#### Encoding ####
+**Encoding**
 
 ```modula-2
 NOP;
@@ -1879,7 +1879,7 @@ is encoded as
 (NOP)
 ```
 
-#### API Call ####
+**API Call**
 
 A nop statement node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
 
@@ -1894,7 +1894,7 @@ ast_node = m2c_ast_new_node(AST_NOP, NULL);
 An [**equality expression node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#equality-expression-node)
 encodes a equality expression.
 
-#### Encoding ####
+**Encoding**
 
 ```modula-2
 foo = 0
@@ -1906,7 +1906,7 @@ is encoded as
 (EQ (IDENT "foo") (INTVAL 0))
 ```
 
-#### API Call ####
+**API Call**
 
 An equality expression node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
 
@@ -1921,7 +1921,7 @@ ast_node = m2c_ast_new_node(AST_EQ,
 An [**inequality expression node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#inequality-expression-node)
 encodes an inequality expression.
 
-#### Encoding ####
+**Encoding**
 
 ```modula-2
 foo # 0
@@ -1933,7 +1933,7 @@ is encoded as
 (NEQ (IDENT "foo") (INTVAL 0))
 ```
 
-#### API Call ####
+**API Call**
 
 An inequality expression node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
 
