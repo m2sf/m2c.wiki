@@ -2454,3 +2454,164 @@ ast_node = m2c_ast_new_node(AST_TYPECONV,
 ```
 
 
+## Subscript Expression ##
+
+A [**subscript expression node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#subscript-expression-node)
+encodes a subscript expression.
+
+**Encoding**
+
+```modula-2
+foo[bar]
+```
+
+is encoded as
+
+```lisp
+(SUBSCR (IDENT "foo") (IDENT "bar"))
+```
+
+**API Call**
+
+A subscript expression node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
+
+```c
+ast_node = m2c_ast_new_node(AST_SUBSCR,
+  designator_node, subscript_node, NULL);
+```
+
+
+## Dereference Expression ##
+
+A [**dereference expression node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#dereference-expression-node)
+encodes a dereference expression.
+
+**Encoding**
+
+```modula-2
+foo^
+```
+
+is encoded as
+
+```lisp
+(DEREF (IDENT "foo"))
+```
+
+**API Call**
+
+A dereference expression node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
+
+```c
+ast_node = m2c_ast_new_node(AST_DEREF, designator_node, NULL);
+```
+
+
+## Field Selection Expression ##
+
+A [**field selection expression node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#field-selection-expression-node)
+encodes a field selection expression.
+
+**Encoding**
+
+```modula-2
+foo.bar
+```
+
+is encoded as
+
+```lisp
+(SELECT (IDENT "foo") (IDENT "bar"))
+```
+
+**API Call**
+
+A subscript expression node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
+
+```c
+ast_node = m2c_ast_new_node(AST_SUBSCR,
+  designator_node, field_designator_node, NULL);
+```
+
+
+## Function Call Expression ##
+
+A [**function call expression node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#function-call-expression-node)
+encodes a function call expression.
+
+**Encoding**
+
+```modula-2
+foo(bar, 10)
+```
+
+is encoded as
+
+```lisp
+(FCALL (IDENT "foo") (EXPRLIST (IDENT "bar") (INTVAL 10)))
+```
+
+**API Call**
+
+A function call expression node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
+
+```c
+ast_node = m2c_ast_new_node(AST_FCALL,
+  designator_node, expr_list_node, NULL);
+```
+
+
+## Insert Designator ##
+
+An [**insert designator node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#insert-designator-node)
+encodes an insert designator.
+
+**Encoding**
+
+```modula-2
+foo[..n]
+```
+
+is encoded as
+
+```lisp
+(INSERT (IDENT "foo") (IDENT "n"))
+```
+
+**API Call**
+
+An insert designator node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
+
+```c
+ast_node = m2c_ast_new_node(AST_INSERT,
+  designator_node, index_designator_node, NULL);
+```
+
+
+## Slice Designator ##
+
+A [**slice designator node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#slice-designator-node)
+encodes a slice designator.
+
+**Encoding**
+
+```modula-2
+foo[n..m]
+```
+
+is encoded as
+
+```lisp
+(SLICE (IDENT "foo") (RANGE (IDENT "n") (IDENT "m")))
+```
+
+**API Call**
+
+A slice designator node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
+
+```c
+ast_node = m2c_ast_new_node(AST_SLICE,
+  designator_node, range_node, NULL);
+```
+
+
