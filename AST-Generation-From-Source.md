@@ -1881,4 +1881,59 @@ A nop statement node is created using the [**AST API**](https://github.com/m2sf/
 ast_node = m2c_ast_new_node(AST_NOP, NULL);
 ```
 
+# Expressions #
+
+## Equality ##
+
+An [**equality expression node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#equality-expression-node)
+encodes a equality expression.
+
+#### Encoding ####
+
+```modula-2
+foo = 0
+```
+
+is encoded as
+
+```lisp
+(EQ (IDENT "foo") (INTVAL 0))
+```
+
+#### API Call ####
+
+An equality expression node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
+
+```c
+ast_node = m2c_ast_new_node(AST_EQ,
+  left_sub_expr_node, right_sub_expr_node, NULL);
+```
+
+
+## Inequality ##
+
+An [**inequality expression node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#inequality-expression-node)
+encodes an inequality expression.
+
+#### Encoding ####
+
+```modula-2
+foo # 0
+```
+
+is encoded as
+
+```lisp
+(NEQ (IDENT "foo") (INTVAL 0))
+```
+
+#### API Call ####
+
+An inequality expression node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
+
+```c
+ast_node = m2c_ast_new_node(AST_NEQ,
+  left_sub_expr_node, right_sub_expr_node, NULL);
+```
+
 
