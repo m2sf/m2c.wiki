@@ -2643,3 +2643,32 @@ ast_node = m2c_ast_new_terminal_node(AST_IDENT, lexeme);
 where `lexeme` is an
 [**interned string**](https://github.com/m2sf/m2c/blob/main/src/lib/string/interned-strings.h) object of type `intstr_t`.
 
+
+## Qualified Identifier ##
+
+A [**qualified identifier node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#-qualified-identifier-node)
+encodes the components of a qualified identifier.
+
+**Encoding**
+
+```modula-2
+FooLib.barbaz
+```
+
+is encoded as
+
+```lisp
+(QUALIDENT "FooLib" "barbaz")
+```
+
+**API Call**
+
+A qualified identifier node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
+
+```c
+ast_node = m2c_ast_new_terminal_list_node(AST_QUALIDENT, lexeme1, ... lexemeN, NULL);
+```
+
+where the components `lexeme1' ... `lexemeN` are
+[**interned string**](https://github.com/m2sf/m2c/blob/main/src/lib/string/interned-strings.h) objects of type `intstr_t`.
+
