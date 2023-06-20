@@ -2669,6 +2669,6 @@ A qualified identifier node is created using the [**AST API**](https://github.co
 ast_node = m2c_ast_new_terminal_list_node(AST_QUALIDENT, lexeme1, ... lexemeN, NULL);
 ```
 
-where the components `lexeme1' ... `lexemeN` are
+where the components `lexeme1` ... `lexemeN` are
 [**interned string**](https://github.com/m2sf/m2c/blob/main/src/lib/string/interned-strings.h) objects of type `intstr_t`.
 
