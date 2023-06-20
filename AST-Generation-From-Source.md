@@ -2646,7 +2646,7 @@ where `lexeme` is an
 
 ## Qualified Identifier ##
 
-A [**qualified identifier node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#-qualified-identifier-node)
+A [**qualified identifier node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#qualified-identifier-node)
 encodes the components of a qualified identifier.
 
 **Encoding**
@@ -2671,4 +2671,150 @@ ast_node = m2c_ast_new_terminal_list_node(AST_QUALIDENT, lexeme1, ... lexemeN, N
 
 where the components `lexeme1` ... `lexemeN` are
 [**interned string**](https://github.com/m2sf/m2c/blob/main/src/lib/string/interned-strings.h) objects of type `intstr_t`.
+
+
+## Identifier List ##
+
+An [**identifier list node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#identifier-list-node)
+encodes a list of identifiers.
+
+**Encoding**
+
+```modula-2
+foo, bar, baz
+```
+
+is encoded as
+
+```lisp
+(IDENTLIST "foo" "bar" "baz")
+```
+
+**API Call**
+
+An identifier list node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
+
+```c
+ast_node = m2c_ast_new_terminal_list_node(AST_IDENTLIST, lexeme1, ... lexemeN, NULL);
+```
+
+where the components `lexeme1` ... `lexemeN` are
+[**interned string**](https://github.com/m2sf/m2c/blob/main/src/lib/string/interned-strings.h) objects of type `intstr_t`.
+
+
+## Integer Value ##
+
+An [**integer value node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#integer-value-node)
+encodes a whole number value.
+
+**Encoding**
+
+```modula-2
+42
+```
+
+is encoded as
+
+```lisp
+(INTVAL 42)
+```
+
+**API Call**
+
+An integer value node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
+
+```c
+ast_node = m2c_ast_new_terminal_node(AST_INTVAL, lexeme);
+```
+
+where `lexeme` is an
+[**interned string**](https://github.com/m2sf/m2c/blob/main/src/lib/string/interned-strings.h) object of type `intstr_t`.
+
+
+## Real Value ##
+
+A [**real value node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#real-value-node)
+encodes a real number value.
+
+**Encoding**
+
+```modula-2
+1.23
+```
+
+is encoded as
+
+```lisp
+(REALVAL 1.23)
+```
+
+**API Call**
+
+A real value node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
+
+```c
+ast_node = m2c_ast_new_terminal_node(AST_REALVAL, lexeme);
+```
+
+where `lexeme` is an
+[**interned string**](https://github.com/m2sf/m2c/blob/main/src/lib/string/interned-strings.h) object of type `intstr_t`.
+
+
+## Character Value ##
+
+A [**character value node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#character-value-node)
+encodes a character code point value.
+
+**Encoding**
+
+```modula-2
+0u20
+```
+
+is encoded as
+
+```lisp
+(CHARVAL 0u20)
+```
+
+**API Call**
+
+A character value node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
+
+```c
+ast_node = m2c_ast_new_terminal_node(AST_CHRVAL, lexeme);
+```
+
+where `lexeme` is an
+[**interned string**](https://github.com/m2sf/m2c/blob/main/src/lib/string/interned-strings.h) object of type `intstr_t`.
+
+
+## Quoted Value ##
+
+A [**quoted value node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#quoted-value-node)
+encodes a single- or double quoted character or character string.
+
+**Encoding**
+
+```modula-2
+"The quick brown fox"
+```
+
+is encoded as
+
+```lisp
+(QUOTEDVAL "The quick brown fox")
+```
+
+**API Call**
+
+A quoted value node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
+
+```c
+ast_node = m2c_ast_new_terminal_node(AST_QUOTEDVAL, lexeme);
+```
+
+where `lexeme` is an
+[**interned string**](https://github.com/m2sf/m2c/blob/main/src/lib/string/interned-strings.h) object of type `intstr_t`.
+
 
