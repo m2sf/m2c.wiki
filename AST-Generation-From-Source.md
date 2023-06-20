@@ -2615,3 +2615,31 @@ ast_node = m2c_ast_new_node(AST_SLICE,
 ```
 
 
+## Identifier ##
+
+An [**identifier node**](https://github.com/m2sf/m2c/wiki/Abstract-Syntax-Tree#identifier-node)
+encodes an identifier.
+
+**Encoding**
+
+```modula-2
+foobar
+```
+
+is encoded as
+
+```lisp
+(IDENT "foobar")
+```
+
+**API Call**
+
+An identifier node is created using the [**AST API**](https://github.com/m2sf/m2c/blob/main/src/m2c-ast.h) call
+
+```c
+ast_node = m2c_ast_new_terminal_node(AST_IDENT, lexeme);
+```
+
+where `lexeme` is an
+[**interned string**](https://github.com/m2sf/m2c/blob/main/src/lib/string/interned-strings.h) object of type `intstr_t`.
+
