@@ -25,4 +25,5 @@ Download: [Language Specification PDF](https://github.com/m2sf/PDFs/blob/master/
 ### [Appendix F : Library Interfaces](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(F)-:-Library-Interfaces)
 ### [Appendix G : IO Library Interfaces](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(G)-:-IO-Library-Interfaces)
 ### [Appendix H : IO Library Format Specifiers](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(H)-:-IO-Library-Format-Specifiers)
+### [Appendix I : File Name Extensions](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(I)-:-File-Name-Extensions)
 ### [Supplementary Material](https://github.com/m2sf/m2bsk/wiki/Language-Specification-:-Supplementary-Material)
